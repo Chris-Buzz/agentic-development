@@ -828,6 +828,41 @@ description: Turn lecture notes into quiz cards with
         <ul><li><a href="kit/agents/docs-lookup.md">kit/agents/docs-lookup.md</a></li></ul>
       </div>
   </div>
+
+  <h3 class="group" id="connectors">Connectors (MCP servers)</h3>
+  <p>A connector lets the agent reach a tool outside your project. These are the ones I use. Each is an MCP server, so Codex, Cursor and Gemini CLI can add the same one in their own settings.</p>
+  <div class="people">
+      <div class="person">
+        <h3>Playwright</h3>
+        <p class="meta"><b>Why it helps.</b> The agent opens your web page in a real browser, clicks through it and takes screenshots, so it can check its own work instead of you doing it.</p>
+        <p class="meta"><b>When to use it.</b> Any time it builds or changes a web page.</p>
+        <p class="meta"><b>Get it.</b> <code>claude mcp add playwright npx @playwright/mcp@latest</code> (<a href="https://github.com/microsoft/playwright-mcp">source</a>)</p>
+      </div>
+      <div class="person">
+        <h3>GitHub</h3>
+        <p class="meta"><b>Why it helps.</b> The agent reads issues and pull requests and can open a pull request itself, which is how Demo 3 ends.</p>
+        <p class="meta"><b>When to use it.</b> When your work starts from an issue or ends in a pull request.</p>
+        <p class="meta"><b>Get it.</b> GitHub's <a href="https://github.com/github/github-mcp-server">official MCP server</a>, or install the <code>gh</code> command, which agents can also run.</p>
+      </div>
+      <div class="person">
+        <h3>Google Drive, Gmail and Calendar</h3>
+        <p class="meta"><b>Why it helps.</b> The agent can find a document, a thread or a free hour without you copying it in.</p>
+        <p class="meta"><b>When to use it.</b> Planning, research and writing that depends on your own files and schedule.</p>
+        <p class="meta"><b>Get it.</b> In Claude, Settings, then Connectors. Ask narrow questions, because a broad search returns a lot of noise.</p>
+      </div>
+      <div class="person">
+        <h3>Todoist</h3>
+        <p class="meta"><b>Why it helps.</b> The agent can read and add to your task list, so a plan turns into tasks with dates.</p>
+        <p class="meta"><b>When to use it.</b> When you plan a week or break a project into steps.</p>
+        <p class="meta"><b>Get it.</b> In Claude, Settings, then Connectors.</p>
+      </div>
+      <div class="person">
+        <h3>Blender</h3>
+        <p class="meta"><b>Why it helps.</b> The agent can build and render 3D scenes in Blender from a description.</p>
+        <p class="meta"><b>When to use it.</b> 3D models, props and renders for games or projects.</p>
+        <p class="meta"><b>Get it.</b> <a href="https://github.com/ahujasid/blender-mcp">blender-mcp</a>, which needs Blender and its add-on installed.</p>
+      </div>
+  </div>
 </section>
 
 <!-- ================= People ================= -->

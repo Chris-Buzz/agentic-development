@@ -28,6 +28,8 @@
   .how { color: var(--soft); max-width: 70ch; }
   .cmd-h { font-size: 24px; margin: 32px 0 4px; }
   .cmd { background: #1E1C1A; color: #F2EEE6; border-radius: 14px; padding: 18px 20px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .plabel { font-weight: 700; margin: 18px 0 6px; }
+  .plabel code { font-size: 0.85em; }
   .cmd code { background: none; color: inherit; padding: 0; font-size: inherit; border-radius: 0; }
 </style>
 </head>
@@ -88,23 +90,18 @@
 </article>
   </div>
 </section>
-  <p class="how">How these were made: Claude Code with Claude Opus 5.5, run with <code>claude -p</code> in an empty folder, with my personal settings, memory and skills turned off. A skill was loaded by adding its instructions at the start of the session. Impeccable's helper program was not installed, so it ran in its own documented fallback mode.</p>
-  <h2 class="cmd-h">The exact commands</h2>
-  <p class="how">Each run started in its own empty folder. The sentence changed per example. These are the study group runs.</p>
-  <pre class="cmd"><code># No skill
-claude -p "Make a landing page for a study group." --model claude-opus-5-5 \
-  --setting-sources project --settings clean-session.json --disable-slash-commands \
-  --disallowedTools Artifact DesignSync --permission-mode acceptEdits
-
-# frontend-design: the same command plus one flag
-claude -p "Make a landing page for a study group." --model claude-opus-5-5 \
-  --setting-sources project --settings clean-session.json --disable-slash-commands \
-  --disallowedTools Artifact DesignSync --permission-mode acceptEdits \
-  --append-system-prompt-file frontend-design/SKILL.md
-
-# Impeccable: the same flag with its SKILL.md, then one reply when it asked questions
-claude -p "Your call on all of it. Decide everything yourself, mark any sample content as sample, and build it as a plain static page." --resume &lt;session id&gt;</code></pre>
-  <p class="how">To try it in your own Claude Code session, install the skill with <code>/plugin install frontend-design@claude-plugins-official</code> and type the sentence.</p>
+  <p class="how">How these were made: Claude Code with Claude Opus 5.5. Impeccable's helper program was not installed, so it ran in its own documented fallback mode.</p>
+  <h2 class="cmd-h">The exact prompts</h2>
+  <p class="how">Type these into Claude Code. The sentence changes per example. These are the study group ones.</p>
+  <p class="plabel">No skill</p>
+  <pre class="cmd"><code>Make a landing page for a study group.</code></pre>
+  <p class="plabel">frontend-design (install it once with <code>/plugin install frontend-design@claude-plugins-official</code>)</p>
+  <pre class="cmd"><code>/frontend-design:frontend-design Make a landing page for a study group.</code></pre>
+  <p class="plabel">Impeccable (copy its folder into <code>.claude/skills/impeccable</code>)</p>
+  <pre class="cmd"><code>/impeccable Make a landing page for a study group.</code></pre>
+  <p class="plabel">My one reply when Impeccable asked questions first</p>
+  <pre class="cmd"><code>Your call on all of it. Decide everything yourself, mark any sample content as sample, and build it as a plain static page.</code></pre>
+  <p class="how">For the comparison, each run started in its own empty folder with my personal settings turned off, and the skill's instructions were loaded at the start of the session. Typing the skill's slash command does the same thing in a normal session.</p>
 </main>
 <footer><div class="inner">Agentic Development &middot; Christopher Buzaid &middot; Monmouth University, December 9, 2026</div></footer>
 </body>

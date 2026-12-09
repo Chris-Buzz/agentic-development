@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design skill examples &middot; Agentic Development</title>
+<meta name="description" content="The same one-sentence request given to Claude Code with no skill, with Anthropic's frontend-design skill and with Impeccable. Every page is live.">
+<meta name="theme-color" content="#F7F4ED">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .ex-wrap { max-width: 1240px; margin: 0 auto; padding: 32px max(4vw, 16px) 64px; }
+  .ex-wrap h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.05; margin: 8px 0 12px; }
+  .ex-wrap .back { font-weight: 700; }
+  .ex-wrap ul.skills { padding-left: 20px; margin: 0 0 32px; }
+  .ex-wrap ul.skills li { margin: 0 0 6px; }
+  .example { border-top: 2px solid var(--line); padding: 28px 0 8px; }
+  .said { font-size: 22px; font-weight: 800; margin: 0 0 18px; }
+  .runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+  .run { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px; }
+  .run .shot { display: block; border-radius: 10px; overflow: hidden; border: 2px solid var(--line); aspect-ratio: 16 / 10; background: var(--paper); }
+  .run .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .run h3 { font-size: 18px; margin: 12px 0 2px; }
+  .run .meta { margin: 0; color: var(--soft); font-size: 15px; }
+  .run .note { margin: 8px 0 0; color: var(--soft); font-size: 14px; }
+  .how { color: var(--soft); max-width: 70ch; }
+  .cmd-h { font-size: 24px; margin: 32px 0 4px; }
+  .cmd { background: #1E1C1A; color: #F2EEE6; border-radius: 14px; padding: 18px 20px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="strip" aria-hidden="true"><span></span><span></span><span></span></div>
+<main class="ex-wrap">
+  <p><a class="back" href="../#skills">&larr; Back to the workshop notes</a></p>
+  <h1>Same sentence, different design skill</h1>
+  <p class="lede">Each page below came from one sentence typed into Claude Code. The model, the sentence and the clean session were the same every time. Only the design skill changed. Click any page to open it. The people, schools and details on them are sample content the model made up.</p>
+  <ul class="skills">
+<li><b>No skill</b>: The model on its own, with every built-in skill turned off.</li>
+<li><b>frontend-design</b>: Anthropic’s design skill, from the official Claude Code plugin marketplace. <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design">Source</a></li>
+<li><b>Impeccable</b>: An open-source design skill by Paul Bakaus. It asks questions before it designs. <a href="https://github.com/pbakaus/impeccable">Source</a></li>
+  </ul>
+<section class="example">
+  <p class="said">&ldquo;Make a landing page for a study group.&rdquo;</p>
+  <div class="runs">
+<article class="run">
+  <a class="shot" href="study-group/no-skill/"><img src="study-group/no-skill.png" alt="The page made with No skill" loading="lazy"></a>
+  <h3>No skill</h3>
+  <p class="meta">82 seconds &middot; <a href="study-group/no-skill/">Open the page</a></p>
+  
+</article>
+<article class="run">
+  <a class="shot" href="study-group/frontend-design/"><img src="study-group/frontend-design.png" alt="The page made with frontend-design" loading="lazy"></a>
+  <h3>frontend-design</h3>
+  <p class="meta">190 seconds &middot; <a href="study-group/frontend-design/">Open the page</a></p>
+  
+</article>
+<article class="run">
+  <a class="shot" href="study-group/impeccable/"><img src="study-group/impeccable.png" alt="The page made with Impeccable" loading="lazy"></a>
+  <h3>Impeccable</h3>
+  <p class="meta">381 seconds &middot; <a href="study-group/impeccable/">Open the page</a></p>
+  <p class="note">Impeccable first asked about the audience, goal, real content and stack. I answered: your call on all of it.</p>
+</article>
+  </div>
+</section>
+<section class="example">
+  <p class="said">&ldquo;Make a portfolio page for a computer science student.&rdquo;</p>
+  <div class="runs">
+<article class="run">
+  <a class="shot" href="portfolio/no-skill/"><img src="portfolio/no-skill.png" alt="The page made with No skill" loading="lazy"></a>
+  <h3>No skill</h3>
+  <p class="meta">92 seconds &middot; <a href="portfolio/no-skill/">Open the page</a></p>
+  
+</article>
+<article class="run">
+  <a class="shot" href="portfolio/frontend-design/"><img src="portfolio/frontend-design.png" alt="The page made with frontend-design" loading="lazy"></a>
+  <h3>frontend-design</h3>
+  <p class="meta">159 seconds &middot; <a href="portfolio/frontend-design/">Open the page</a></p>
+  
+</article>
+<article class="run">
+  <a class="shot" href="portfolio/impeccable/"><img src="portfolio/impeccable.png" alt="The page made with Impeccable" loading="lazy"></a>
+  <h3>Impeccable</h3>
+  <p class="meta">946 seconds &middot; <a href="portfolio/impeccable/">Open the page</a></p>
+  <p class="note">Impeccable first asked about the audience, goal, real content and stack. I answered: your call on all of it.</p>
+</article>
+  </div>
+</section>
+  <p class="how">How these were made: Claude Code with Claude Opus 5.5, run with <code>claude -p</code> in an empty folder, with my personal settings, memory and skills turned off. A skill was loaded by adding its instructions at the start of the session. Impeccable's helper program was not installed, so it ran in its own documented fallback mode.</p>
+  <h2 class="cmd-h">The exact commands</h2>
+  <p class="how">Each run started in its own empty folder. The sentence changed per example. These are the study group runs.</p>
+  <pre class="cmd"><code># No skill
+claude -p "Make a landing page for a study group." --model claude-opus-5-5 \
+  --setting-sources project --settings clean-session.json --disable-slash-commands \
+  --disallowedTools Artifact DesignSync --permission-mode acceptEdits
+
+# frontend-design: the same command plus one flag
+claude -p "Make a landing page for a study group." --model claude-opus-5-5 \
+  --setting-sources project --settings clean-session.json --disable-slash-commands \
+  --disallowedTools Artifact DesignSync --permission-mode acceptEdits \
+  --append-system-prompt-file frontend-design/SKILL.md
+
+# Impeccable: the same flag with its SKILL.md, then one reply when it asked questions
+claude -p "Your call on all of it. Decide everything yourself, mark any sample content as sample, and build it as a plain static page." --resume &lt;session id&gt;</code></pre>
+  <p class="how">To try it in your own Claude Code session, install the skill with <code>/plugin install frontend-design@claude-plugins-official</code> and type the sentence.</p>
+</main>
+<footer><div class="inner">Agentic Development &middot; Christopher Buzaid &middot; Monmouth University, December 9, 2026</div></footer>
+</body>
+</html>

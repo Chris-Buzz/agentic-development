@@ -47,6 +47,7 @@
       <li><a href="#workflows"><span class="dot d3"></span>Act 3: Workflows</a></li>
       <li><a href="#prompts"><span class="dot"></span>Prompts to copy</a></li>
       <li><a href="#starters"><span class="dot"></span>Starter files</a></li>
+      <li><a href="#kit"><span class="dot"></span>My everyday kit</a></li>
       <li><a href="#people"><span class="dot"></span>Learn from these people</a></li>
       <li><a href="#reading"><span class="dot"></span>Further reading</a></li>
       <li><a href="#about"><span class="dot"></span>About</a></li>
@@ -339,7 +340,8 @@ description: Turn lecture notes into quiz cards with
 
   <div class="topic">
     <h3><span class="n">2.4</span>Same request, with and without a skill</h3>
-    <p><strong>In the room (Demo 2):</strong> the same model got the same sentence twice. "Make a landing page for a study group." Without a skill it made the page every AI makes. With a design skill loaded, which carries know-how about spacing, type, color and motion, the page looked designed. I didn't get better at prompting between the two. I gave it a better process.</p>
+    <p><strong>In the room (Demo 2):</strong> the same model got the same sentence three times. "Make a landing page for a study group." Without a skill it made the page every AI makes. With a design skill loaded, which carries know-how about spacing, type, color and motion, the page looked designed. I used two: Anthropic's frontend-design skill, and Impeccable, an open-source skill that asks about your audience and goal before it designs. I didn't get better at prompting between the runs. I gave it a better process.</p>
+    <p><a href="examples/">See every page live</a>, plus a second example: a portfolio page for a computer science student, made the same three ways.</p>
   </div>
 
   <div class="topic">
@@ -692,6 +694,99 @@ description: Turn lecture notes into quiz cards with
 7. Open a pull request. I read the diff and decide
    whether it merges.</pre>
     </div>
+  </div>
+</section>
+
+<!-- ================= Everyday kit ================= -->
+<section class="block kit" id="kit">
+  <h2 class="sec">My everyday kit</h2>
+  <p>These are the skills and subagents I use most, picked because they work on any project. You can use them on your own coursework, research code or side projects. A skill is a saved process that Claude loads when the task matches. A subagent is a helper with its own instructions and a limited set of tools.</p>
+
+  <h3 class="group">Skills</h3>
+  <div class="people">
+      <div class="person">
+        <h3><code>grilling</code></h3>
+        <p class="by"><a href="https://github.com/mattpocock/skills">Matt Pocock</a> (MIT licence)</p>
+        <p class="meta"><b>Why it helps.</b> It asks you a short round of pointed questions about your plan, with a recommended answer for each, so gaps show up before you build.</p>
+        <p class="meta"><b>When to use it.</b> Before you start a project, a thesis section or a feature, when the idea still feels vague.</p>
+        <p class="meta"><b>Get it.</b> Copy the skill folder from the <a href="https://github.com/mattpocock/skills">repository</a> into <code>~/.claude/skills/</code>.</p>
+      </div>
+      <div class="person">
+        <h3><code>diagnosing-bugs</code></h3>
+        <p class="by"><a href="https://github.com/mattpocock/skills">Matt Pocock</a> (MIT licence)</p>
+        <p class="meta"><b>Why it helps.</b> It makes Claude build a fast pass or fail test for the bug first, then narrow down the cause. That stops it from guessing at fixes.</p>
+        <p class="meta"><b>When to use it.</b> When something is broken, throwing an error, failing or slow.</p>
+        <p class="meta"><b>Get it.</b> Copy the skill folder from the <a href="https://github.com/mattpocock/skills">repository</a> into <code>~/.claude/skills/</code>.</p>
+      </div>
+      <div class="person">
+        <h3><code>writing-for-agents</code></h3>
+        <p class="by"><a href="https://github.com/mattpocock/skills">Matt Pocock</a> (MIT licence)</p>
+        <p class="meta"><b>Why it helps.</b> It teaches how to write skills, <code>CLAUDE.md</code> and similar files so the agent follows them the same way each time.</p>
+        <p class="meta"><b>When to use it.</b> When you write or edit a skill or a <code>CLAUDE.md</code>. Useful after the Context and Skills parts of today.</p>
+        <p class="meta"><b>Get it.</b> Copy the skill folder from the <a href="https://github.com/mattpocock/skills">repository</a> into <code>~/.claude/skills/</code>.</p>
+      </div>
+      <div class="person">
+        <h3><code>webapp-testing</code></h3>
+        <p class="by"><a href="https://github.com/anthropics/skills">Anthropic</a></p>
+        <p class="meta"><b>Why it helps.</b> It runs your web page in a real browser with Playwright and takes screenshots, so Claude sees the result instead of assuming it.</p>
+        <p class="meta"><b>When to use it.</b> After you change a web page and want proof that it looks and behaves right.</p>
+        <p class="meta"><b>Get it.</b> Copy the <code>webapp-testing</code> folder from the <a href="https://github.com/anthropics/skills">repository</a> into <code>~/.claude/skills/</code>. It needs Python and Playwright.</p>
+      </div>
+      <div class="person">
+        <h3><code>web-design-guidelines</code></h3>
+        <p class="by"><a href="https://github.com/vercel-labs/agent-skills">Vercel</a></p>
+        <p class="meta"><b>Why it helps.</b> It checks your interface code against a published list of web interface rules, including accessibility, and reports each problem by file and line.</p>
+        <p class="meta"><b>When to use it.</b> When you want a review of a page or component before you show it to anyone.</p>
+        <p class="meta"><b>Get it.</b> Copy the <code>web-design-guidelines</code> folder from the <a href="https://github.com/vercel-labs/agent-skills">repository</a> into <code>~/.claude/skills/</code>.</p>
+      </div>
+      <div class="person">
+        <h3><code>frontend-design</code></h3>
+        <p class="by"><a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design">Anthropic</a></p>
+        <p class="meta"><b>Why it helps.</b> It pushes Claude to pick a clear visual direction instead of the same generic look.</p>
+        <p class="meta"><b>When to use it.</b> When you build a page or app interface from scratch.</p>
+        <p class="meta"><b>Get it.</b> In Claude Code, run <code>/plugin install frontend-design@claude-plugins-official</code>.</p>
+      </div>
+    </div>
+    <h3 class="group">Built into Claude Code</h3>
+    <p>These need no install. Type them in Claude Code.</p>
+    <div class="people">
+      <div class="person"><h3><code>/code-review</code></h3><p>Reviews your current changes for bugs. Run it before you submit or merge.</p></div>
+      <div class="person"><h3><code>/security-review</code></h3><p>Checks your pending changes for security problems. Run it before you push code that handles logins or user data.</p></div>
+      <div class="person"><h3><code>/simplify</code></h3><p>Looks over changed code for repeated or needlessly complex parts and cleans them up.</p></div>
+      <div class="person"><h3><code>/init</code></h3><p>Reads your project and writes a first <code>CLAUDE.md</code>. Run it once when you start using Claude on a project.</p></div>
+    </div>
+
+  <h3 class="group">Subagents</h3>
+  <p>Each one is a plain file you can open and change. To install one, save it to <code>~/.claude/agents/</code> to use it in every project, or to <code>.claude/agents/</code> inside one project. See the <a href="kit/README.md">kit folder</a>.</p>
+  <div class="people">
+      <div class="person">
+        <h3><code>reviewer</code></h3>
+        <p class="meta"><b>What it does.</b> Reads a finished change once, with no knowledge of how it was built, and lists bugs, security problems and missing tests.</p>
+        <p class="meta"><b>Why it helps.</b> A reviewer that did not watch the work is less likely to excuse its mistakes.</p>
+        <p class="meta"><b>When to use it.</b> After you finish a feature or an assignment and before you submit it. Give it your request and the diff, nothing else.</p>
+        <ul><li><a href="kit/agents/reviewer.md">kit/agents/reviewer.md</a></li></ul>
+      </div>
+      <div class="person">
+        <h3><code>refuter</code></h3>
+        <p class="meta"><b>What it does.</b> Takes a reviewer's findings and tries to disprove each one with quoted evidence.</p>
+        <p class="meta"><b>Why it helps.</b> Reviews often include wrong findings. This removes them so you fix only real problems.</p>
+        <p class="meta"><b>When to use it.</b> Right after a review. Give it the findings, the files and your request.</p>
+        <ul><li><a href="kit/agents/refuter.md">kit/agents/refuter.md</a></li></ul>
+      </div>
+      <div class="person">
+        <h3><code>explorer</code></h3>
+        <p class="meta"><b>What it does.</b> Searches a codebase and returns file paths with line numbers and a short answer.</p>
+        <p class="meta"><b>Why it helps.</b> It does the searching in its own space, so your main conversation does not fill up with file contents. It runs on a small, fast model.</p>
+        <p class="meta"><b>When to use it.</b> When you ask where something is defined, who calls it, or which files a change touches.</p>
+        <ul><li><a href="kit/agents/explorer.md">kit/agents/explorer.md</a></li></ul>
+      </div>
+      <div class="person">
+        <h3><code>docs-lookup</code></h3>
+        <p class="meta"><b>What it does.</b> Fetches the current official documentation for a library and returns exact signatures with source links.</p>
+        <p class="meta"><b>Why it helps.</b> It stops Claude from writing code against an API from memory, which may be out of date.</p>
+        <p class="meta"><b>When to use it.</b> When you use a library you do not know well, or an error points at a library call.</p>
+        <ul><li><a href="kit/agents/docs-lookup.md">kit/agents/docs-lookup.md</a></li></ul>
+      </div>
   </div>
 </section>
 

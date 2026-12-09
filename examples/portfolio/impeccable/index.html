@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.className = "js";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noor Halvorsen — Computer Science (sample portfolio)</title>
+  <meta name="description" content="Projects in systems, compilers, data and the web by Noor Halvorsen, a computer science student looking for a Summer 2027 internship. Sample content.">
+  <meta name="theme-color" content="#14213D">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,800;0,900;1,400&family=Overpass+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <p class="sample-strip" role="note">
+    <strong>Sample portfolio.</strong> The student, school, projects, dates and links are placeholder content. Replace them with your own.
+  </p>
+
+  <header class="sign">
+    <div class="sign__inner">
+      <a class="sign__name" href="#top">
+        <svg class="roundel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="6"/><rect x="2" y="16" width="36" height="8" fill="#F2A900"/></svg>
+        <span>Noor Halvorsen</span>
+      </a>
+      <nav class="sign__nav" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#timetable">Timetable</a>
+        <a class="btn btn--ghost" href="resume.html">Résumé</a>
+        <a class="btn btn--primary" href="mailto:noor.halvorsen@example.com">Email<span class="wide-only">&nbsp;Noor</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="network" aria-labelledby="network-title">
+      <div class="network__head">
+        <h1 id="network-title">Computer science, junior year. Four lines, one destination.</h1>
+        <p class="network__sub">The core courses and projects from Fall 2024 to now, drawn as a transit map. Pick a line in the key below to follow it, or a project station to ride straight to it.</p>
+      </div>
+
+      <div class="map" id="map" data-focus="">
+        <!-- main.js draws the network diagram here -->
+      </div>
+      <p class="map__hint">Scroll the map sideways to see every stop.</p>
+
+      <ul class="legend" aria-label="Lines">
+        <li class="legend__line" data-line="systems">
+          <button type="button" class="legend__btn" data-line="systems" aria-pressed="false">
+            <span class="legend__bar" aria-hidden="true"></span>
+            <span class="legend__name">Systems Line</span>
+          </button>
+          <p>How computers actually run code, from C and assembly to keeping five servers in agreement.</p>
+          <p class="legend__stops">Intro to CS · Data Structures · Computer Systems · <a href="#tidepool">tidepool</a> · Operating Systems · Distributed Systems</p>
+        </li>
+        <li class="legend__line" data-line="compilers">
+          <button type="button" class="legend__btn" data-line="compilers" aria-pressed="false">
+            <span class="legend__bar" aria-hidden="true"></span>
+            <span class="legend__name">Compilers Line</span>
+          </button>
+          <p>Turning text into programs: parsers, type checkers, and code a browser can run.</p>
+          <p class="legend__stops">Data Structures · Programming Languages · <a href="#kettle">Kettle</a> · Compilers</p>
+        </li>
+        <li class="legend__line" data-line="data">
+          <button type="button" class="legend__btn" data-line="data" aria-pressed="false">
+            <span class="legend__bar" aria-hidden="true"></span>
+            <span class="legend__name">Data Line</span>
+          </button>
+          <p>Probability, queries, and asking a messy dataset an honest question.</p>
+          <p class="legend__stops">Discrete Math · Probability &amp; Statistics · <a href="#bunching">Bunching</a> · Databases</p>
+        </li>
+        <li class="legend__line" data-line="web">
+          <button type="button" class="legend__btn" data-line="web" aria-pressed="false">
+            <span class="legend__bar" aria-hidden="true"></span>
+            <span class="legend__name">Web Line</span>
+          </button>
+          <p>Software that strangers can use the first time, without reading anything.</p>
+          <p class="legend__stops">Intro to CS · Web Programming · <a href="#shelf-life">Shelf Life</a> · HCI (Human–Computer Interaction)</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">Projects</h2>
+
+      <!-- ── tidepool ───────────────────────────── -->
+      <article class="project" id="tidepool" data-line="systems" aria-labelledby="tidepool-name">
+        <header class="project__sign">
+          <h3 id="tidepool-name">tidepool</h3>
+          <p class="project__what">A Raft consensus library in Go, with a simulator that breaks the network on purpose.</p>
+        </header>
+
+        <ol class="route">
+          <li>
+            <h4>The problem</h4>
+            <p>In Distributed Systems I could recite how Raft elects a leader, but I couldn’t predict what it does when a message arrives late. I wanted to break it and watch it recover.</p>
+          </li>
+          <li>
+            <h4>What I built</h4>
+            <p>About 2,400 lines of Go: leader election, log replication and snapshots, running over a fake network that can drop, delay, duplicate and reorder messages, driven by a fixed random seed so every failure can be replayed.</p>
+          </li>
+          <li>
+            <h4>What happened</h4>
+            <p>The replayable seeds found a bug where a leader that had been partitioned off kept committing entries from an old term. The fix was one comparison; finding it took a week. It now passes 1,000 randomized partition runs.</p>
+          </li>
+        </ol>
+
+        <figure class="figure figure--raft">
+          <div class="raft" id="raft">
+            <svg class="raft__svg" viewBox="0 -16 360 316" role="img" aria-labelledby="raft-desc">
+              <desc id="raft-desc">Five servers in a ring. One is the leader and sends heartbeats to the others.</desc>
+              <g class="raft__links"></g>
+              <g class="raft__pulses"></g>
+              <g class="raft__nodes"></g>
+            </svg>
+            <div class="raft__panel">
+              <p class="raft__status" id="raft-status" aria-live="polite">Term 1 · S1 is leader</p>
+              <button type="button" class="btn btn--line" id="raft-kill">Stop the leader</button>
+            </div>
+          </div>
+          <figcaption>Try it: stop the leader and the remaining servers elect a new one. This is a simplified simulation written for this page, not tidepool itself.</figcaption>
+        </figure>
+
+        <p class="project__meta"><b>Systems Line</b><span>Go</span><span>Fall 2025 · 9 weeks</span><a href="https://example.com/noor/tidepool">Source (sample link)</a></p>
+      </article>
+
+      <!-- ── Kettle ─────────────────────────────── -->
+      <article class="project" id="kettle" data-line="compilers" aria-labelledby="kettle-name">
+        <header class="project__sign">
+          <h3 id="kettle-name">Kettle</h3>
+          <p class="project__what">A compiler from Lox, a small scripting language, to WebAssembly, written in Rust.</p>
+        </header>
+
+        <ol class="route">
+          <li>
+            <h4>The problem</h4>
+            <p>Our Programming Languages course built an interpreter for Lox. Interpreters are slow, so I wanted to know what it takes to generate real machine-level code instead.</p>
+          </li>
+          <li>
+            <h4>What I built</h4>
+            <p>A hand-written parser, a resolver for variable scopes, and a code generator that emits WebAssembly text. Closures were the hard part: each captured variable moves into a heap-allocated cell.</p>
+          </li>
+          <li>
+            <h4>What happened</h4>
+            <p>Recursive Fibonacci runs about 30× faster than the course interpreter. Classes are still missing, and the README says so.</p>
+          </li>
+        </ol>
+
+        <figure class="figure figure--code">
+          <div class="code-pair">
+            <div class="code-pane">
+              <p class="code-pane__label">fib.lox <span>in</span></p>
+<pre><code>fun fib(n) {
+  if (n &lt; 2) return n;
+  return fib(n - 1) + fib(n - 2);
+}
+
+print fib(20);</code></pre>
+            </div>
+            <div class="code-pane code-pane--out">
+              <p class="code-pane__label">fib.wat <span>out</span></p>
+<pre><code>(func $fib (param $n f64) (result f64)
+  local.get $n
+  f64.const 2
+  f64.lt
+  if (result f64)
+    local.get $n
+  else
+    local.get $n
+    f64.const 1
+    f64.sub
+    call $fib
+    local.get $n
+    f64.const 2
+    f64.sub
+    call $fib
+    f64.add
+  end)</code></pre>
+            </div>
+          </div>
+          <figcaption>Six lines of Lox and the WebAssembly Kettle generates for them. Lox numbers are doubles, so everything is <code>f64</code>.</figcaption>
+        </figure>
+
+        <p class="project__meta"><b>Compilers Line</b><span>Rust</span><span>WebAssembly</span><span>Spring 2026 · course project, extended</span><a href="https://example.com/noor/kettle">Source (sample link)</a></p>
+      </article>
+
+      <!-- ── Bunching ───────────────────────────── -->
+      <article class="project" id="bunching" data-line="data" aria-labelledby="bunching-name">
+        <header class="project__sign">
+          <h3 id="bunching-name">Bunching</h3>
+          <p class="project__what">Why the Route 6 bus never comes, and then three come at once.</p>
+        </header>
+
+        <ol class="route">
+          <li>
+            <h4>The problem</h4>
+            <p>The campus bus is scheduled every ten minutes. Everyone knows that isn’t how it works. I wanted to show where the schedule falls apart, and why.</p>
+          </li>
+          <li>
+            <h4>What I built</h4>
+            <p>A Python pipeline that pulls the city’s public vehicle-position feed every 30 seconds, matches each position to a stop, and stores arrivals in Postgres. Then a small simulation to test the explanation.</p>
+          </li>
+          <li>
+            <h4>What happened</h4>
+            <p>One late bus picks up extra riders, so it stops longer and falls further behind, while the bus following it catches up. The data shows the gap collapsing around the hospital stop. I sent the write-up to the transit agency’s open-data team.</p>
+          </li>
+        </ol>
+
+        <figure class="figure figure--marey">
+          <div class="marey" id="marey"></div>
+          <figcaption><strong>Synthetic data.</strong> Six buses leave the depot ten minutes apart; the second leaves four minutes late. Each line is one bus; steeper means slower. Watch buses 2 and 3 meet.</figcaption>
+        </figure>
+
+        <p class="project__meta"><b>Data Line</b><span>Python</span><span>pandas</span><span>PostgreSQL</span><span>Summer 2025</span><a href="https://example.com/noor/bunching">Write-up (sample link)</a></p>
+      </article>
+
+      <!-- ── Shelf Life ─────────────────────────── -->
+      <article class="project" id="shelf-life" data-line="web" aria-labelledby="shelf-name">
+        <header class="project__sign">
+          <h3 id="shelf-name">Shelf Life</h3>
+          <p class="project__what">A plain-language holds tracker for the campus library, built with three classmates.</p>
+        </header>
+
+        <ol class="route">
+          <li>
+            <h4>The problem</h4>
+            <p>The library catalog says a hold is “IN TRANSIT – ILL – PEND”. Students in our HCI study couldn’t tell whether their book was ready, or where to collect it.</p>
+          </li>
+          <li>
+            <h4>What I built</h4>
+            <p>I owned the front end: a TypeScript web app that turns catalog status codes into a sentence and a pickup deadline. It works with a screen reader and on a five-year-old phone.</p>
+          </li>
+          <li>
+            <h4>What happened</h4>
+            <p>In a usability test with 12 students, task completion went from 5 of 12 to 11 of 12. The library is piloting it with the Science branch this spring.</p>
+          </li>
+        </ol>
+
+        <figure class="figure figure--phone">
+          <div class="phone">
+            <div class="phone__screen">
+              <p class="phone__title">Your holds</p>
+              <ul class="holds">
+                <li class="hold hold--ready">
+                  <p class="hold__book">Operating Systems: Three Easy Pieces</p>
+                  <p class="hold__state">Ready at the Main Library front desk</p>
+                  <p class="hold__due">Pick up by Thursday, 6 pm</p>
+                </li>
+                <li class="hold hold--transit">
+                  <p class="hold__book">Designing Data-Intensive Applications</p>
+                  <p class="hold__state">On its way from the Science Library</p>
+                  <p class="hold__due">Usually 1–2 days</p>
+                </li>
+                <li class="hold hold--queue">
+                  <p class="hold__book">The Pragmatic Programmer</p>
+                  <p class="hold__state">You’re 3rd in line</p>
+                  <p class="hold__due">2 copies, both checked out</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <figcaption>The holds screen. Every catalog status code maps to one sentence and one deadline.</figcaption>
+        </figure>
+
+        <p class="project__meta"><b>Web Line</b><span>TypeScript</span><span>Svelte</span><span>Team of 4</span><span>Fall 2025</span><a href="https://example.com/noor/shelf-life">Case study (sample link)</a></p>
+      </article>
+    </section>
+
+    <section id="timetable" class="timetable" aria-labelledby="timetable-title">
+      <h2 id="timetable-title" class="section-title">Timetable</h2>
+      <p class="timetable__intro">Where I’ve been, and when. Lakeshore State University, B.S. Computer Science, expected May 2028.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Where</th></tr>
+          </thead>
+          <tbody>
+            <tr data-line="systems"><td>Summer 2026</td><td><strong>Undergraduate researcher</strong> · measured how often students’ code fails in the networking lab’s test harness; cut the false-failure rate by half</td><td>Networked Systems Lab</td></tr>
+            <tr data-line="compilers"><td>Spring 2026</td><td><strong>Teaching assistant, Data Structures</strong> · two lab sections, 48 students, weekly office hours</td><td>CS Department</td></tr>
+            <tr data-line="compilers"><td>Spring 2026</td><td><strong>Kettle</strong> · Lox-to-WebAssembly compiler, extended from a course project</td><td>Programming Languages</td></tr>
+            <tr data-line="systems"><td>Fall 2025</td><td><strong>tidepool</strong> · Raft consensus library and failure simulator</td><td>Distributed Systems</td></tr>
+            <tr data-line="web"><td>Fall 2025</td><td><strong>Shelf Life</strong> · front-end lead on a team of four</td><td>HCI course project</td></tr>
+            <tr data-line="data"><td>Summer 2025</td><td><strong>Bunching</strong> · independent project on Route 6 bus data</td><td>Self-directed</td></tr>
+            <tr data-line="systems"><td>Feb 2025</td><td><strong>Hackathon</strong> · 36-hour build of a shared whiteboard that works offline; “best use of networking” prize</td><td>LakeHacks</td></tr>
+            <tr data-line="web"><td>Fall 2024</td><td><strong>Started the B.S. in Computer Science</strong></td><td>Lakeshore State University</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tools"><span class="tools__label">Works in</span> Go · Rust · C · Python · TypeScript · SQL · Linux · Git</p>
+    </section>
+  </main>
+
+  <footer class="terminus" id="contact" aria-labelledby="contact-title">
+    <div class="terminus__inner">
+      <div class="terminus__rule" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h2 id="contact-title">End of the line, for now.</h2>
+      <p class="terminus__lede">I’m looking for a <strong>Summer 2027 internship</strong> in systems, infrastructure or developer tools. I reply within two days.</p>
+      <div class="terminus__actions">
+        <a class="btn btn--primary btn--large" href="mailto:noor.halvorsen@example.com">noor.halvorsen@example.com</a>
+        <a class="btn btn--ghost btn--large" href="resume.html">Résumé</a>
+      </div>
+      <p class="terminus__links"><a href="https://example.com/noor/github">GitHub</a><a href="https://example.com/noor/linkedin">LinkedIn</a></p>
+      <p class="terminus__note">Sample portfolio: every name, project, number and link on this page is placeholder content.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

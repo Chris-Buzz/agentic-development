@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noor Halvorsen — Résumé (sample)</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+  <style>
+    :root { --ink:#14213D; --ink-2:#3D4A66; --rule:#D9DCE1; --web:#F2A900; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #EEF0EC; color: var(--ink); font: 400 15px/1.5 "Overpass", "Segoe UI", system-ui, sans-serif; }
+    ::selection { background: var(--web); color: var(--ink); }
+    :focus-visible { outline: 3px solid #1F5FD6; outline-offset: 3px; }
+    .bar { max-width: 8.5in; margin: 1.5rem auto 0; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .bar a { color: var(--ink); font-weight: 700; text-underline-offset: .2em; }
+    .bar button { font: 800 15px/1 "Overpass", system-ui, sans-serif; background: var(--ink); color: #fff; border: 0; border-radius: 4px; padding: .8rem 1.1rem .65rem; cursor: pointer; }
+    .bar button:hover { background: #1F5FD6; }
+    .sample { max-width: 8.5in; margin: .75rem auto 0; padding: .5rem 1rem; background: var(--web); font-size: 13px; }
+    .page { max-width: 8.5in; margin: .75rem auto 2rem; background: #fff; padding: .7in .75in; }
+    .lines { display: grid; gap: 4px; width: 180px; margin-bottom: 18px; }
+    .lines span { height: 6px; border-radius: 3px; }
+    h1 { font-size: 34px; font-weight: 900; letter-spacing: -.02em; margin: 0; line-height: 1.05; }
+    .contact { color: var(--ink-2); margin: 6px 0 0; }
+    h2 { font-size: 13px; font-weight: 800; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; margin: 10px 0 0; }
+    .row strong { font-weight: 800; }
+    .row .when { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .row p { grid-column: 1 / -1; margin: 2px 0 0; color: var(--ink-2); }
+    p { margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .bar, .sample { display: none; }
+      .page { margin: 0; padding: 0; max-width: none; }
+      @page { margin: .6in; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="index.html">← Back to portfolio</a>
+    <button type="button" onclick="window.print()">Print or save as PDF</button>
+  </div>
+  <p class="sample" role="note"><strong>Sample résumé.</strong> Placeholder content; replace it with your own.</p>
+
+  <main class="page">
+    <div class="lines" aria-hidden="true">
+      <span style="background:#E4402B"></span><span style="background:#1F5FD6;width:86%"></span><span style="background:#0A8A5A;width:72%"></span><span style="background:#F2A900;width:58%"></span>
+    </div>
+    <h1>Noor Halvorsen</h1>
+    <p class="contact">noor.halvorsen@example.com · example.com/noor/github · Seeking a Summer 2027 internship in systems, infrastructure or developer tools</p>
+
+    <h2>Education</h2>
+    <div class="row"><strong>Lakeshore State University, B.S. Computer Science</strong><span class="when">Expected May 2028</span>
+      <p>Distributed Systems, Operating Systems, Compilers, Databases, Programming Languages, HCI</p></div>
+
+    <h2>Experience</h2>
+    <div class="row"><strong>Undergraduate researcher, Networked Systems Lab</strong><span class="when">Summer 2026</span>
+      <p>Measured false failures in the lab’s student test harness and cut them by half.</p></div>
+    <div class="row"><strong>Teaching assistant, Data Structures</strong><span class="when">Spring 2026</span>
+      <p>Ran two lab sections of 48 students and held weekly office hours.</p></div>
+
+    <h2>Projects</h2>
+    <div class="row"><strong>tidepool</strong><span class="when">Go · Fall 2025</span>
+      <p>A Raft consensus library with a simulated network that drops, delays and reorders messages from replayable seeds. Passes 1,000 randomized partition runs.</p></div>
+    <div class="row"><strong>Kettle</strong><span class="when">Rust · Spring 2026</span>
+      <p>A compiler from Lox to WebAssembly, with closures. About 30× faster than the course interpreter on recursive code.</p></div>
+    <div class="row"><strong>Bunching</strong><span class="when">Python, PostgreSQL · Summer 2025</span>
+      <p>Collected city bus position data every 30 seconds to show where and why Route 6 buses bunch.</p></div>
+    <div class="row"><strong>Shelf Life</strong><span class="when">TypeScript, Svelte · Fall 2025</span>
+      <p>Front-end lead on a library holds tracker; task completion in usability testing rose from 5 of 12 to 11 of 12.</p></div>
+
+    <h2>Skills</h2>
+    <p>Go · Rust · C · Python · TypeScript · SQL · Linux · Git</p>
+  </main>
+</body>
+</html>

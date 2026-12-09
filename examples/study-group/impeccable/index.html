@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Buddy · Bring one goal. Leave with it done.</title>
+  <meta name="description" content="Study Buddy is a free, peer-run study group for any subject. Write down one goal, work in three quiet blocks, and mark it done before you leave.">
+  <meta name="theme-color" content="#c73e23">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#join">Skip to the sign-up sheet</a>
+
+  <p class="demo-note">Demo page: session times, rooms, names and contact details are sample placeholders.</p>
+
+  <header class="band">
+    <div class="band-inner">
+      <a class="wordmark" href="#top" aria-label="Study Buddy, home">Study&nbsp;Buddy</a>
+      <span class="form-no" aria-hidden="true">Form SB-1 &middot; Peer study group &middot; Free</span>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#evening">How it runs</a></li>
+          <li><a href="#sheet">Sample sheet</a></li>
+          <li><a href="#faq">Answer key</a></li>
+          <li><a class="nav-join" href="#join">Join</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Answer sheet / join form -->
+    <section class="sheet hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="headline">
+        Bring one goal.<br>
+        Leave with it <span class="circled">done.<svg class="pencil-ring" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M168 14 C 90 4, 14 22, 10 62 C 6 102, 120 116, 200 108 C 280 100, 300 60, 270 32 C 246 10, 180 6, 120 14" pathLength="1"/></svg></span>
+      </h1>
+      <p class="lede">Study Buddy is a free study group for any subject. When you arrive, you write down one thing you'll finish tonight. Then we all work through three quiet blocks, and before you leave you mark it: done, partly, or carried over.</p>
+
+      <form id="join" class="answer-sheet" novalidate aria-label="Join Study Buddy">
+        <fieldset class="row" id="q-nights">
+          <legend class="q"><span class="qn" aria-hidden="true">1</span><span class="qt">Which nights can you come? <em>Mark all that apply.</em></span></legend>
+          <div class="answers">
+            <label class="bubble">
+              <input type="checkbox" name="nights" value="Tuesday">
+              <span class="mark" aria-hidden="true"><span class="letter">A</span><svg viewBox="0 0 44 28"><path d="M9 8 C 16 3, 30 3, 37 7 L 6 13 L 39 12 L 6 18 L 38 17 L 9 23 C 18 26, 29 25, 35 21" pathLength="1"/></svg></span>
+              <span class="opt"><strong>Tue</strong> 6:30&ndash;9:00 pm &middot; Library 3B</span>
+            </label>
+            <label class="bubble">
+              <input type="checkbox" name="nights" value="Thursday">
+              <span class="mark" aria-hidden="true"><span class="letter">B</span><svg viewBox="0 0 44 28"><path d="M9 8 C 16 3, 30 3, 37 7 L 6 13 L 39 12 L 6 18 L 38 17 L 9 23 C 18 26, 29 25, 35 21" pathLength="1"/></svg></span>
+              <span class="opt"><strong>Thu</strong> 6:30&ndash;9:00 pm &middot; Library 3B</span>
+            </label>
+            <label class="bubble">
+              <input type="checkbox" name="nights" value="Sunday">
+              <span class="mark" aria-hidden="true"><span class="letter">C</span><svg viewBox="0 0 44 28"><path d="M9 8 C 16 3, 30 3, 37 7 L 6 13 L 39 12 L 6 18 L 38 17 L 9 23 C 18 26, 29 25, 35 21" pathLength="1"/></svg></span>
+              <span class="opt"><strong>Sun</strong> 4:00&ndash;6:00 pm &middot; Online</span>
+            </label>
+          </div>
+          <p class="err" id="err-nights" role="alert" hidden>Pick at least one night so we know when to expect you.</p>
+        </fieldset>
+
+        <fieldset class="row" id="q-subject">
+          <legend class="q"><span class="qn" aria-hidden="true">2</span><span class="qt">What are you studying? <em>Optional.</em></span></legend>
+          <div class="answers">
+            <label class="bubble"><input type="radio" name="subject" value="STEM"><span class="mark" aria-hidden="true"><span class="letter">A</span><svg viewBox="0 0 44 28"><path d="M9 8 C 16 3, 30 3, 37 7 L 6 13 L 39 12 L 6 18 L 38 17 L 9 23 C 18 26, 29 25, 35 21" pathLength="1"/></svg></span><span class="opt"><strong>STEM</strong></span></label>
+            <label class="bubble"><input type="radio" name="subject" value="Humanities"><span class="mark" aria-hidden="true"><span class="letter">B</span><svg viewBox="0 0 44 28"><path d="M9 8 C 16 3, 30 3, 37 7 L 6 13 L 39 12 L 6 18 L 38 17 L 9 23 C 18 26, 29 25, 35 21" pathLength="1"/></svg></span><span class="opt"><strong>Humanities</strong></span></label>
+            <label class="bubble"><input type="radio" name="subject" value="Languages"><span class="mark" aria-hidden="true"><span class="letter">C</span><svg viewBox="0 0 44 28"><path d="M9 8 C 16 3, 30 3, 37 7 L 6 13 L 39 12 L 6 18 L 38 17 L 9 23 C 18 26, 29 25, 35 21" pathLength="1"/></svg></span><span class="opt"><strong>Languages</strong></span></label>
+            <label class="bubble"><input type="radio" name="subject" value="Exam prep"><span class="mark" aria-hidden="true"><span class="letter">D</span><svg viewBox="0 0 44 28"><path d="M9 8 C 16 3, 30 3, 37 7 L 6 13 L 39 12 L 6 18 L 38 17 L 9 23 C 18 26, 29 25, 35 21" pathLength="1"/></svg></span><span class="opt"><strong>Exam prep</strong></span></label>
+            <label class="bubble"><input type="radio" name="subject" value="Something else"><span class="mark" aria-hidden="true"><span class="letter">E</span><svg viewBox="0 0 44 28"><path d="M9 8 C 16 3, 30 3, 37 7 L 6 13 L 39 12 L 6 18 L 38 17 L 9 23 C 18 26, 29 25, 35 21" pathLength="1"/></svg></span><span class="opt"><strong>Something else</strong></span></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <label class="q" for="goal"><span class="qn" aria-hidden="true">3</span><span class="qt">Your goal for your first night</span></label>
+          <div class="answers answers--line">
+            <input class="pencil-line" id="goal" name="goal" type="text" maxlength="90" autocomplete="off" placeholder="e.g. finish problem set 4, questions 1–6" aria-describedby="goal-hint err-goal">
+            <p class="hint" id="goal-hint">Make it something you could check off by 9:00.</p>
+            <p class="err" id="err-goal" role="alert" hidden>Write one goal. Small is fine; vague isn't.</p>
+          </div>
+        </div>
+
+        <div class="row row--last">
+          <span class="q" aria-hidden="true"><span class="qn">4</span><span class="qt">Who's handing this in?</span></span>
+          <div class="answers answers--fields">
+            <div class="box">
+              <label for="name">First name</label>
+              <input id="name" name="name" type="text" autocomplete="given-name" aria-describedby="err-name">
+            </div>
+            <div class="box box--wide">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="err-email">
+            </div>
+            <button class="hand-in" type="submit">Hand in sheet</button>
+            <p class="err err--fields" id="err-name" role="alert" hidden>Add your first name so we can say hello.</p>
+            <p class="err err--fields" id="err-email" role="alert" hidden>That email doesn't look complete. Check for the @ and the domain.</p>
+          </div>
+        </div>
+
+        <div class="received" id="received" tabindex="-1" hidden>
+          <p class="received-stamp">Sheet received</p>
+          <p class="received-text" id="received-text"></p>
+          <p class="received-demo">Demo only: this sheet wasn't sent anywhere yet. Connect a form service to collect sign-ups.</p>
+        </div>
+      </form>
+    </section>
+
+    <!-- The evening -->
+    <section class="sheet section" id="evening" aria-labelledby="evening-title">
+      <h2 id="evening-title" class="section-title">How an evening runs</h2>
+      <p class="section-lede">Two and a half hours, the same shape every time. The quiet is the point; the breaks are where you get unstuck.</p>
+
+      <div class="track" role="img" aria-label="Timeline from 6:30 to 9:00 pm: 10 minutes to write your goal, 40-minute block, 10-minute break, 40-minute block, 10-minute break, 30-minute block, 10 minutes to mark your goal.">
+        <div class="seg seg--goal"  style="--m:10"><span class="t">6:30</span><span class="l">Goal</span></div>
+        <div class="seg seg--block" style="--m:40"><span class="t">6:40</span><span class="l">Block 1 <small>40 min quiet</small></span></div>
+        <div class="seg seg--break" style="--m:10"><span class="t">7:20</span><span class="l">Break</span></div>
+        <div class="seg seg--block" style="--m:40"><span class="t">7:30</span><span class="l">Block 2 <small>40 min quiet</small></span></div>
+        <div class="seg seg--break" style="--m:10"><span class="t">8:10</span><span class="l">Break</span></div>
+        <div class="seg seg--block" style="--m:30"><span class="t">8:20</span><span class="l">Block 3 <small>30 min quiet</small></span></div>
+        <div class="seg seg--goal"  style="--m:10"><span class="t">8:50</span><span class="l">Mark</span><span class="t t--end">9:00</span></div>
+      </div>
+
+      <dl class="legend">
+        <div><dt><span class="key key--goal"></span>Goal &amp; mark</dt><dd>Write one specific goal at 6:30. At 8:50, everyone marks theirs done, partly, or carried over. Out loud if you like, on paper if you don't.</dd></div>
+        <div><dt><span class="key key--block"></span>Quiet blocks</dt><dd>Headphones welcome, phones face down. Nobody talks, so everybody works.</dd></div>
+        <div><dt><span class="key key--break"></span>Breaks</dt><dd>Stretch, snack, and ask anyone about whatever stopped you. Someone in the room has usually taken that class.</dd></div>
+      </dl>
+    </section>
+
+    <!-- Sample sheet -->
+    <section class="sheet section" id="sheet" aria-labelledby="sheet-title">
+      <h2 id="sheet-title" class="section-title">A Thursday, on paper</h2>
+      <p class="section-lede">This is what one evening's sheet looks like. Every goal is written down at the start and marked at the end.</p>
+      <p class="sample-flag">Sample sheet: illustrative names and goals, not real members.</p>
+
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <caption class="visually-hidden">Sample session sheet with each member's goal and how they marked it</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Subject</th>
+              <th scope="col">Goal, written at 6:30</th>
+              <th scope="col" class="c-res">Marked at 9:00 <span class="res-key">D&nbsp;&middot;&nbsp;P&nbsp;&middot;&nbsp;C</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Maya R.</th><td>Organic chem</td><td class="hand">Mechanisms ch. 7, problems 1&ndash;12</td><td class="c-res" data-res="d"><span class="visually-hidden">Done</span></td></tr>
+            <tr><th scope="row">Jonah T.</th><td>History</td><td class="hand">Outline + first 600 words of the Reconstruction essay</td><td class="c-res" data-res="p"><span class="visually-hidden">Partly</span></td></tr>
+            <tr><th scope="row">Priya S.</th><td>Linear algebra</td><td class="hand">Redo the eigenvalue quiz without notes</td><td class="c-res" data-res="d"><span class="visually-hidden">Done</span></td></tr>
+            <tr><th scope="row">Dev K.</th><td>Spanish</td><td class="hand">50 flashcards: subjunctive triggers</td><td class="c-res" data-res="d"><span class="visually-hidden">Done</span></td></tr>
+            <tr><th scope="row">Hannah L.</th><td>Nursing</td><td class="hand">Pharm cards, cardiac drugs (30)</td><td class="c-res" data-res="d"><span class="visually-hidden">Done</span></td></tr>
+            <tr><th scope="row">Sam O.</th><td>Comp sci</td><td class="hand">Fix the linked-list bug, pass test 4</td><td class="c-res" data-res="c"><span class="visually-hidden">Carried over</span></td></tr>
+            <tr><th scope="row">Luc&iacute;a M.</th><td>Economics</td><td class="hand">Read ch. 9, do the end-of-chapter questions</td><td class="c-res" data-res="d"><span class="visually-hidden">Done</span></td></tr>
+            <tr><th scope="row">Theo W.</th><td>Music theory</td><td class="hand">Part-writing exercise 3, all four voices</td><td class="c-res" data-res="p"><span class="visually-hidden">Partly</span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="4"><span class="tally">Tally</span> 5 done &middot; 2 partly &middot; 1 carried over to Tuesday</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Instructions -->
+    <section class="sheet section instructions" id="rules" aria-labelledby="rules-title">
+      <div class="rules">
+        <h2 id="rules-title" class="section-title">Marking instructions</h2>
+        <ul class="rule-list">
+          <li><strong>Any subject, any level.</strong> First-years and thesis writers share the same table.</li>
+          <li><strong>Phones face down during blocks.</strong> Music in headphones is fine.</li>
+          <li><strong>Questions wait for the break.</strong> Then ask anyone.</li>
+          <li><strong>Free, and nobody takes attendance.</strong> Come every week or once a term.</li>
+          <li><strong>No judging the mark.</strong> &ldquo;Partly&rdquo; is an honest answer, and carried-over goals go first next time.</li>
+        </ul>
+      </div>
+
+      <figure class="examples" aria-labelledby="examples-cap">
+        <figcaption id="examples-cap" class="examples-title">Example marks</figcaption>
+        <div class="ex ex--right">
+          <span class="ex-label">Right</span>
+          <svg class="ex-bubble" viewBox="0 0 44 28" aria-hidden="true"><ellipse cx="22" cy="14" rx="19" ry="11.5" class="o"/><path class="f" d="M9 8 C 16 3, 30 3, 37 7 L 6 13 L 39 12 L 6 18 L 38 17 L 9 23 C 18 26, 29 25, 35 21"/></svg>
+          <span class="ex-goal">Finish problem set 4, questions 1&ndash;6</span>
+        </div>
+        <div class="ex ex--wrong">
+          <span class="ex-label">Wrong</span>
+          <svg class="ex-bubble" viewBox="0 0 44 28" aria-hidden="true"><ellipse cx="22" cy="14" rx="19" ry="11.5" class="o"/><path class="f" d="M14 14 L 20 20 L 31 6"/></svg>
+          <span class="ex-goal">Study chem</span>
+        </div>
+        <div class="ex ex--wrong">
+          <span class="ex-label">Wrong</span>
+          <svg class="ex-bubble" viewBox="0 0 44 28" aria-hidden="true"><ellipse cx="22" cy="14" rx="19" ry="11.5" class="o"/><path class="f" d="M10 9 C 14 5, 20 4, 22 4 L 8 12 L 22 11 L 7 17 L 22 16 L 10 22"/></svg>
+          <span class="ex-goal">Catch up on everything</span>
+        </div>
+        <p class="ex-note">A good goal is one you can finish by 9:00 and check off without arguing with yourself.</p>
+      </figure>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sheet section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title">Answer key</h2>
+      <div class="faq">
+        <details>
+          <summary><span class="qn" aria-hidden="true">1</span>Do I need to be in a particular class?</summary>
+          <p>No. People bring organic chemistry, essays, flashcards, code, sheet music. Being in different subjects is part of why it stays quiet.</p>
+        </details>
+        <details>
+          <summary><span class="qn" aria-hidden="true">2</span>Is it actually free?</summary>
+          <p>Yes. It's run by students for students. There's no fee, no sign-up limit and no attendance record.</p>
+        </details>
+        <details>
+          <summary><span class="qn" aria-hidden="true">3</span>Can I come late or leave early?</summary>
+          <p>Come in at a break so you don't break anyone's focus: 7:20 or 8:10. Leaving early is fine. Mark your goal before you go.</p>
+        </details>
+        <details>
+          <summary><span class="qn" aria-hidden="true">4</span>Is this tutoring?</summary>
+          <p>No. Nobody is in charge of teaching. You can ask anyone during breaks, and most of us have been stuck on something you're stuck on.</p>
+        </details>
+        <details>
+          <summary><span class="qn" aria-hidden="true">5</span>What should I bring?</summary>
+          <p>Whatever you're working on, a charger, and one goal. The Sunday session runs on a video call with cameras optional.</p>
+        </details>
+        <details>
+          <summary><span class="qn" aria-hidden="true">6</span>What happens after I hand in the sheet?</summary>
+          <p>An organizer emails you the room details and a reminder the day before your first night. Then you just show up.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="close-inner">
+      <h2 id="close-title" class="close-title">Pencils down.</h2>
+      <p class="close-text">Next session: Thursday, 6:30 pm, Library room 3B. Bring one goal.</p>
+      <a class="close-cta" href="#join">Fill in the sheet</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Study Buddy is a peer-run study group. Questions? <a href="mailto:studybuddy@example.edu">studybuddy@example.edu</a> <span class="foot-sample">(sample address)</span></p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

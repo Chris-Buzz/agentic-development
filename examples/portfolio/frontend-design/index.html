@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Priya Raman, computer science student</title>
+  <meta name="description" content="Priya Raman is a third-year computer science student working on compilers, allocators and systems software.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <h1 class="name">Priya<br>Raman</h1>
+
+    <div class="intro">
+      <p>
+        I’m a third-year computer science student at the University of Michigan.
+        I like the layer just under the code most people write: compilers,
+        memory allocators, the scheduler that decides who runs next. This year
+        I’m an instructional aide for EECS&nbsp;281, Data Structures and Algorithms.
+      </p>
+      <ul class="links">
+        <li><a href="mailto:priya.raman@example.edu">priya.raman@example.edu</a></li>
+        <li><a href="https://github.com/">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+        <li><a href="resume.pdf">Résumé (PDF)</a></li>
+      </ul>
+    </div>
+
+    <figure class="maze-figure">
+      <button class="maze" type="button" aria-describedby="maze-caption">
+        <canvas id="maze" aria-hidden="true"></canvas>
+        <span class="visually-hidden">Generate a new maze and solve it</span>
+      </button>
+      <figcaption id="maze-caption">
+        <span>Breadth-first search on a freshly generated maze. Click it to make another.</span>
+        <span id="maze-stats" aria-live="polite"></span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <div class="section-body">
+        <article class="project project--lead">
+          <header>
+            <h3>Tern</h3>
+            <p class="when">2026</p>
+          </header>
+          <p>
+            A teaching compiler for a small, statically typed language that
+            targets WebAssembly. I wrote the lexer, a Pratt parser, Hindley–Milner
+            type inference and a stack-based code generator. Each pass can print
+            its output, so students in my discussion section can watch a program
+            change shape from source text to bytecode.
+          </p>
+          <p class="stack">Rust, WebAssembly, wasmtime</p>
+          <p class="project-links"><a href="https://github.com/">Source</a> <a href="#">Try it in the browser</a></p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>slab</h3>
+            <p class="when">2026</p>
+          </header>
+          <p>
+            A slab allocator in C for the key-value store we built in Operating
+            Systems. Replacing <code>malloc</code> for fixed-size records cut
+            allocation time by 38% and kept fragmentation flat under a
+            week-long replayed workload.
+          </p>
+          <p class="stack">C, perf, Valgrind</p>
+          <p class="project-links"><a href="https://github.com/">Source</a> <a href="#">Benchmark write-up</a></p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>Office Hours Queue</h3>
+            <p class="when">2025</p>
+          </header>
+          <p>
+            A web app that replaced the shared spreadsheet 1,200 students used to
+            line up for help. Students see their place in line and an estimated
+            wait. Staff see who has been waiting longest and who already came
+            in about the same bug.
+          </p>
+          <p class="stack">TypeScript, React, Go, PostgreSQL</p>
+          <p class="project-links"><a href="https://github.com/">Source</a></p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>Bunching</h3>
+            <p class="when">2025</p>
+          </header>
+          <p>
+            A map of when Ann Arbor buses arrive in clumps instead of on
+            schedule, built from a month of live transit data in one weekend
+            at MHacks. It won Best Use of Public Data.
+          </p>
+          <p class="stack">Python, GTFS-realtime, D3</p>
+          <p class="project-links"><a href="https://github.com/">Source</a> <a href="#">Live map</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <div class="section-body">
+        <ol class="timeline" reversed>
+          <li>
+            <p class="when">Summer 2026</p>
+            <h3>Software engineering intern, Fieldline</h3>
+            <p>
+              Infrastructure team. Moved the build cache to a content-addressed
+              store and taught the CI runners to share it. Median CI time fell
+              from 22 minutes to 9.
+            </p>
+          </li>
+          <li>
+            <p class="when">2025 to now</p>
+            <h3>Instructional aide, EECS 281</h3>
+            <p>
+              I lead a weekly discussion section of 40 students, hold office hours
+              and write autograder tests for the graph and dynamic programming projects.
+            </p>
+          </li>
+          <li>
+            <p class="when">Winter 2025</p>
+            <h3>Undergraduate researcher, Systems Lab</h3>
+            <p>
+              Measured how tail latency in three RPC frameworks degrades under
+              CPU contention, and wrote the harness the lab still uses for it.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="coursework">
+      <h2 id="coursework">Coursework and tools</h2>
+      <div class="section-body">
+        <dl class="facts">
+          <div>
+            <dt>Completed</dt>
+            <dd>Operating Systems, Computer Architecture, Data Structures and Algorithms, Databases, Discrete Mathematics, Linear Algebra</dd>
+          </div>
+          <div>
+            <dt>This term</dt>
+            <dd>Compiler Construction, Distributed Systems, Machine Learning</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>C, C++, Rust, Go, Python, TypeScript</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Linux, Git, gdb, perf, Docker, PostgreSQL</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact">
+    <p class="contact-line">
+      I’m looking for a summer 2027 internship in systems, compilers or infrastructure.
+    </p>
+    <a class="button" href="mailto:priya.raman@example.edu">Email Priya</a>
+    <p class="colophon">Written by hand in HTML, CSS and one canvas. Updated December 2026.</p>
+  </footer>
+
+  <script src="maze.js"></script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Arrow Pushers: Orgo II study group</title>
+<meta name="description" content="A free, drop-in peer study group for Organic Chemistry II. Tuesdays and Thursdays, 7–9pm, Science Library room 214.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #E8EFDF;
+    --grid: #BFD2B8;
+    --grid-major: #A9C2A1;
+    --ink: #24302A;
+    --ink-soft: #4A5850;
+    --pen-red: #C62F37;
+    --pen-blue: #2747A0;
+    --highlight: #F2E35A;
+
+    --sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+    --hand: "Patrick Hand", "Segoe Print", cursive;
+
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.3125rem;
+    --step-2: 1.75rem;
+    --step-3: 2.375rem;
+    --step-4: clamp(2.75rem, 7vw, 5rem);
+
+    --unit: 24px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: var(--step-0);
+    line-height: 1.55;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:
+      calc(var(--unit) * 5) calc(var(--unit) * 5),
+      calc(var(--unit) * 5) calc(var(--unit) * 5),
+      var(--unit) var(--unit),
+      var(--unit) var(--unit);
+    background-position: -1px -1px;
+  }
+
+  a { color: var(--pen-blue); text-underline-offset: 0.18em; }
+
+  :focus-visible {
+    outline: 3px solid var(--pen-blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding-top: clamp(48px, 8vw, 96px);
+    padding-bottom: clamp(56px, 8vw, 112px);
+  }
+
+  .course {
+    margin: 0 0 12px;
+    font-size: var(--step-0);
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--step-4);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  .lede {
+    max-width: 34ch;
+    margin: 24px 0 0;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .when {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
+    font-weight: 700;
+  }
+  .when span { font-weight: 400; color: var(--ink-soft); }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 32px;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 14px 22px;
+    font: 700 var(--step-0)/1 var(--sans);
+    color: #fff;
+    background: var(--pen-blue);
+    border: 2px solid var(--pen-blue);
+    border-radius: 4px;
+    text-decoration: none;
+  }
+  .button:hover { background: #1D3780; border-color: #1D3780; }
+
+  .text-link { font-weight: 700; }
+
+  /* ---------- Mechanism figure ---------- */
+  .mechanism { margin: 0; }
+
+  .mechanism svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .atom {
+    font-family: var(--sans);
+    font-weight: 700;
+    fill: var(--ink);
+  }
+  .atom-lg { font-size: 34px; }
+  .atom-sm { font-size: 22px; }
+  .charge  { font-size: 22px; font-weight: 700; fill: var(--ink); font-family: var(--sans); }
+  .delta   { font-size: 18px; font-style: italic; fill: var(--ink-soft); font-family: var(--sans); }
+  .bond    { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; fill: none; }
+  .bond-partial { stroke-dasharray: 4 7; }
+  .wedge   { fill: var(--ink); }
+  .pair    { fill: var(--ink); }
+  .bracket { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+
+  .note {
+    font-family: var(--hand);
+    font-size: 24px;
+    fill: var(--pen-blue);
+  }
+
+  .curly {
+    fill: none;
+    stroke: var(--pen-red);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  .curly-head { fill: var(--pen-red); }
+
+  .stage {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 320ms ease, visibility 0s linear 320ms;
+  }
+  .stage.is-current {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 320ms ease, visibility 0s;
+  }
+
+  /* The single orchestrated moment: arrows draw in once. */
+  .is-drawing .curly {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 900ms cubic-bezier(.6,.1,.3,1) forwards;
+  }
+  .is-drawing .curly-head {
+    opacity: 0;
+    animation: appear 120ms linear forwards;
+  }
+  .is-drawing .arrow-1 .curly      { animation-delay: 500ms; }
+  .is-drawing .arrow-1 .curly-head { animation-delay: 1380ms; }
+  .is-drawing .arrow-2 .curly      { animation-delay: 1500ms; }
+  .is-drawing .arrow-2 .curly-head { animation-delay: 2380ms; }
+
+  @keyframes draw   { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps button {
+    padding: 8px 14px;
+    font: 500 var(--step--1)/1.2 var(--sans);
+    color: var(--ink);
+    background: rgba(255,255,255,.55);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .steps button:hover { background: #fff; }
+  .steps button[aria-pressed="true"] {
+    color: #fff;
+    background: var(--ink);
+  }
+
+  figcaption {
+    max-width: 56ch;
+    margin-top: 14px;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    min-height: 3em;
+  }
+
+  /* ---------- Sections ---------- */
+  .section {
+    padding-top: clamp(56px, 8vw, 96px);
+    padding-bottom: clamp(56px, 8vw, 96px);
+    border-top: 2px solid var(--ink);
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .section-intro {
+    max-width: 60ch;
+    margin: 0 0 40px;
+    color: var(--ink-soft);
+  }
+
+  /* Session timeline: a real sequence, marked by clock time */
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+  .timeline li {
+    padding: 20px 24px 8px 0;
+    border-top: 6px solid var(--ink);
+    margin-right: 6px; /* small gaps break the rule into a sequence */
+  }
+  .timeline time {
+    display: block;
+    font-size: var(--step-2);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .timeline h3 {
+    margin: 10px 0 6px;
+    font-size: var(--step-0);
+    font-weight: 700;
+  }
+  .timeline p {
+    margin: 0;
+    max-width: 30ch;
+    font-size: var(--step--1);
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* Finals schedule */
+  .schedule {
+    width: 100%;
+    max-width: 880px;
+    border-collapse: collapse;
+    font-size: var(--step-0);
+  }
+  .schedule th {
+    text-align: left;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--ink-soft);
+    padding: 0 16px 10px 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .schedule td {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid var(--grid-major);
+    vertical-align: top;
+  }
+  .schedule td:first-child { font-weight: 700; white-space: nowrap; }
+  .schedule td:nth-child(2) { white-space: nowrap; color: var(--ink-soft); }
+
+  .schedule tr.is-past td { color: #7C8A80; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .schedule tr.is-past td .tag { display: none; }
+
+  .schedule tr.is-next td {
+    background: linear-gradient(transparent 12%, var(--highlight) 12%, var(--highlight) 88%, transparent 88%);
+  }
+  .schedule tr.is-next td:first-child { padding-left: 8px; }
+
+  .tag {
+    font-family: var(--hand);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--pen-blue);
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+
+  .schedule tr.exam td {
+    border-bottom: 2px solid var(--ink);
+    font-weight: 700;
+    color: var(--pen-red);
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(32px, 6vw, 80px);
+    margin: 0;
+    max-width: 980px;
+  }
+  .faq dt {
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .faq dd { margin: 0; max-width: 46ch; }
+
+  /* Closing */
+  .closing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px 48px;
+  }
+  .closing h2 { max-width: 18ch; }
+  .closing p { max-width: 48ch; margin: 12px 0 0; }
+
+  footer {
+    padding: 24px 0 40px;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+    .faq { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .timeline { grid-template-columns: 1fr; }
+    .schedule thead { display: none; }
+    .schedule, .schedule tbody, .schedule tr, .schedule td { display: block; width: 100%; }
+    .schedule tr { padding: 12px 0; border-bottom: 1px solid var(--grid-major); }
+    .schedule td { border: 0; padding: 0 8px; }
+    .schedule tr.exam { border-bottom: 2px solid var(--ink); }
+    .schedule tr.exam td { border: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-drawing .curly, .is-drawing .curly-head { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    .stage, .stage.is-current { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div>
+    <p class="course">Organic Chemistry II study group</p>
+    <h1>The Arrow Pushers</h1>
+    <p class="lede">Bring your problem set and work through it with other students. It's free, and you can just turn up.</p>
+    <ul class="when">
+      <li>Tuesdays and Thursdays, 7–9pm</li>
+      <li>Science Library, room 214 <span>(long table by the window)</span></li>
+      <li>Open to every CHEM 2420 section</li>
+    </ul>
+    <div class="actions">
+      <a class="button" href="#join">Join the Discord</a>
+      <a class="text-link" href="#schedule">See the finals schedule</a>
+    </div>
+  </div>
+
+  <figure class="mechanism" id="mechanism">
+    <svg viewBox="0 0 500 300" role="img" aria-labelledby="mech-title mech-desc">
+      <title id="mech-title">SN2 reaction mechanism</title>
+      <desc id="mech-desc">Hydroxide attacks bromomethane from the back side, passing through a five-coordinate transition state to give methanol and bromide.</desc>
+
+      <!-- Stage 1: reactants -->
+      <g class="stage is-current" data-stage="0">
+        <text class="note" x="112" y="54">backside attack!</text>
+
+        <!-- HO- -->
+        <text class="atom atom-lg" x="40" y="162">HO</text>
+        <text class="charge" x="92" y="134">−</text>
+        <circle class="pair" cx="70" cy="122" r="3"/><circle class="pair" cx="80" cy="122" r="3"/>
+        <circle class="pair" cx="70" cy="174" r="3"/><circle class="pair" cx="80" cy="174" r="3"/>
+        <circle class="pair" cx="98" cy="146" r="3"/><circle class="pair" cx="98" cy="156" r="3"/>
+
+        <!-- CH3 -->
+        <text class="atom atom-lg" x="262" y="162" text-anchor="middle">C</text>
+        <line class="bond" x1="262" y1="128" x2="262" y2="88"/>
+        <text class="atom atom-sm" x="262" y="78" text-anchor="middle">H</text>
+        <polygon class="wedge" points="254,168 214,204 223,212"/>
+        <text class="atom atom-sm" x="206" y="232" text-anchor="middle">H</text>
+        <g class="bond" stroke-width="2.5">
+          <line x1="272" y1="172" x2="274" y2="171"/>
+          <line x1="276" y1="181" x2="282" y2="178"/>
+          <line x1="280" y1="190" x2="290" y2="185"/>
+          <line x1="284" y1="199" x2="298" y2="192"/>
+          <line x1="288" y1="208" x2="306" y2="199"/>
+        </g>
+        <text class="atom atom-sm" x="306" y="232" text-anchor="middle">H</text>
+
+        <!-- C–Br -->
+        <line class="bond" x1="282" y1="150" x2="350" y2="150"/>
+        <text class="atom atom-lg" x="356" y="162">Br</text>
+        <circle class="pair" cx="368" cy="122" r="3"/><circle class="pair" cx="378" cy="122" r="3"/>
+        <circle class="pair" cx="368" cy="174" r="3"/><circle class="pair" cx="378" cy="174" r="3"/>
+        <circle class="pair" cx="402" cy="146" r="3"/><circle class="pair" cx="402" cy="156" r="3"/>
+
+        <!-- Curly arrows -->
+        <g class="arrow-1">
+          <path class="curly" pathLength="1" d="M104 140 C 140 70, 205 74, 238 134"/>
+          <path class="curly-head" d="M0 0 L-15 -7 L-15 7 Z" transform="translate(240 138) rotate(61)"/>
+        </g>
+        <g class="arrow-2">
+          <path class="curly" pathLength="1" d="M314 144 C 318 96, 368 88, 382 114"/>
+          <path class="curly-head" d="M0 0 L-15 -7 L-15 7 Z" transform="translate(384 118) rotate(62)"/>
+        </g>
+      </g>
+
+      <!-- Stage 2: transition state -->
+      <g class="stage" data-stage="1">
+        <path class="bracket" d="M34 52 H18 V248 H34"/>
+        <path class="bracket" d="M436 52 H452 V248 H436"/>
+        <text class="atom atom-sm" x="462" y="62">‡</text>
+
+        <text class="delta" x="56" y="118">δ−</text>
+        <text class="atom atom-lg" x="40" y="162">HO</text>
+        <line class="bond bond-partial" x1="100" y1="150" x2="240" y2="150"/>
+
+        <text class="atom atom-lg" x="262" y="162" text-anchor="middle">C</text>
+        <line class="bond" x1="262" y1="128" x2="262" y2="88"/>
+        <text class="atom atom-sm" x="262" y="78" text-anchor="middle">H</text>
+        <line class="bond" x1="252" y1="170" x2="226" y2="206"/>
+        <text class="atom atom-sm" x="218" y="232" text-anchor="middle">H</text>
+        <line class="bond" x1="272" y1="170" x2="298" y2="206"/>
+        <text class="atom atom-sm" x="306" y="232" text-anchor="middle">H</text>
+
+        <line class="bond bond-partial" x1="284" y1="150" x2="350" y2="150"/>
+        <text class="delta" x="366" y="118">δ−</text>
+        <text class="atom atom-lg" x="356" y="162">Br</text>
+
+        <text class="note" x="120" y="282">one bond forming, one breaking</text>
+      </g>
+
+      <!-- Stage 3: products -->
+      <g class="stage" data-stage="2">
+        <text class="atom atom-lg" x="96" y="162">HO</text>
+        <line class="bond" x1="150" y1="150" x2="208" y2="150"/>
+
+        <text class="atom atom-lg" x="226" y="162" text-anchor="middle">C</text>
+        <line class="bond" x1="236" y1="132" x2="262" y2="96"/>
+        <text class="atom atom-sm" x="272" y="86" text-anchor="middle">H</text>
+        <polygon class="wedge" points="236,166 270,200 262,208"/>
+        <text class="atom atom-sm" x="276" y="232" text-anchor="middle">H</text>
+        <g class="bond" stroke-width="2.5">
+          <line x1="246" y1="156" x2="246" y2="158"/>
+          <line x1="256" y1="155" x2="256" y2="161"/>
+          <line x1="266" y1="154" x2="266" y2="164"/>
+          <line x1="276" y1="153" x2="276" y2="167"/>
+        </g>
+        <text class="atom atom-sm" x="292" y="170">H</text>
+
+        <text class="atom atom-lg" x="340" y="162">+</text>
+
+        <text class="atom atom-lg" x="380" y="162">Br</text>
+        <text class="charge" x="424" y="134">−</text>
+        <circle class="pair" cx="392" cy="122" r="3"/><circle class="pair" cx="402" cy="122" r="3"/>
+        <circle class="pair" cx="392" cy="174" r="3"/><circle class="pair" cx="402" cy="174" r="3"/>
+        <circle class="pair" cx="374" cy="146" r="3"/><circle class="pair" cx="374" cy="156" r="3"/>
+        <circle class="pair" cx="426" cy="146" r="3"/><circle class="pair" cx="426" cy="156" r="3"/>
+
+        <text class="note" x="60" y="282">flipped inside out, like an umbrella in wind</text>
+      </g>
+    </svg>
+
+    <ul class="steps" aria-label="Mechanism step">
+      <li><button type="button" data-go="0" aria-pressed="true">Reactants</button></li>
+      <li><button type="button" data-go="1" aria-pressed="false">Transition state</button></li>
+      <li><button type="button" data-go="2" aria-pressed="false">Products</button></li>
+    </ul>
+    <figcaption aria-live="polite" id="mech-caption">Hydroxide's lone pair attacks carbon from the side opposite bromine. At the same moment, the C–Br bond's electrons move onto bromine.</figcaption>
+  </figure>
+</header>
+
+<main>
+  <section class="section" aria-labelledby="session-h">
+    <div class="wrap">
+      <h2 id="session-h">What a session looks like</h2>
+      <p class="section-intro">Every session runs the same way, so you can arrive late and still know what's going on.</p>
+      <ol class="timeline">
+        <li>
+          <time>7:00</time>
+          <h3>Warm-up mechanism</h3>
+          <p>Someone draws one mechanism on the whiteboard. Everyone redraws it from memory, arrows included.</p>
+        </li>
+        <li>
+          <time>7:15</time>
+          <h3>Problem sets</h3>
+          <p>Sit with people on the same chapter. If you're stuck, put the problem on the board and we'll work through it together.</p>
+        </li>
+        <li>
+          <time>8:15</time>
+          <h3>Timed exam question</h3>
+          <p>One exam-style problem, 12 minutes, closed notes. Then we compare answers and figure out where they differ.</p>
+        </li>
+        <li>
+          <time>8:45</time>
+          <h3>Whiteboard photos</h3>
+          <p>We photograph the boards and post them in the Discord before anyone erases them.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="schedule" aria-labelledby="schedule-h">
+    <div class="wrap">
+      <h2 id="schedule-h">Finals schedule</h2>
+      <p class="section-intro">The final covers the whole course, so each session reviews one topic. Come to the ones you need.</p>
+      <table class="schedule">
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Topic</th></tr>
+        </thead>
+        <tbody>
+          <tr data-date="2026-12-01T21:00"><td>Tue, Dec 1</td><td>7–9pm</td><td>Aldol and Claisen condensations</td></tr>
+          <tr data-date="2026-12-03T21:00"><td>Thu, Dec 3</td><td>7–9pm</td><td>Enolate alkylation and Michael additions</td></tr>
+          <tr data-date="2026-12-08T21:00"><td>Tue, Dec 8</td><td>7–9pm</td><td>Amines and diazonium salts</td></tr>
+          <tr data-date="2026-12-10T21:00"><td>Thu, Dec 10</td><td>7–9pm</td><td>Carbohydrates, then a synthesis roadmap review</td></tr>
+          <tr data-date="2026-12-13T18:00"><td>Sun, Dec 13</td><td>1–6pm</td><td>Full practice final, rooms 214 and 216. Pizza at 3.</td></tr>
+          <tr data-date="2026-12-15T21:00"><td>Tue, Dec 15</td><td>7–9pm</td><td>Last questions before the exam</td></tr>
+          <tr class="exam"><td>Wed, Dec 16</td><td>8am</td><td>CHEM 2420 final exam</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Before you come</h2>
+      <p class="section-intro">The questions people ask most before their first session.</p>
+      <dl class="faq">
+        <div>
+          <dt>Do I need to be in a particular section?</dt>
+          <dd>No. Anyone taking CHEM 2420 is welcome, whoever your professor is. The problem sets differ, but the reactions are the same.</dd>
+        </div>
+        <div>
+          <dt>Is this tutoring?</dt>
+          <dd>No. It's students working through problems together. Maya and Dev took the course last spring and come most weeks, but nobody here is expected to know every answer.</dd>
+        </div>
+        <div>
+          <dt>What should I bring?</dt>
+          <dd>Your problem set, a pencil and your model kit if you have one. We keep spare kits and whiteboard markers in the room.</dd>
+        </div>
+        <div>
+          <dt>I'm really behind. Should I still come?</dt>
+          <dd>Yes. Tell whoever's by the door which chapter you're on, and we'll seat you with people working on the same one.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="join" aria-labelledby="join-h">
+    <div class="wrap closing">
+      <div>
+        <h2 id="join-h">Join us on Discord between sessions</h2>
+        <p>We post whiteboard photos, last-minute room changes and the occasional 1am question about E2 eliminations.</p>
+      </div>
+      <a class="button" href="https://discord.com/">Join the Discord</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Run by students and not affiliated with the chemistry department. Room bookings change during finals, so check the Discord before you come.
+</footer>
+
+<script>
+  (function () {
+    // Mechanism stepper
+    var fig = document.getElementById('mechanism');
+    var stages = fig.querySelectorAll('.stage');
+    var buttons = fig.querySelectorAll('[data-go]');
+    var caption = document.getElementById('mech-caption');
+    var captions = [
+      "Hydroxide's lone pair attacks carbon from the side opposite bromine. At the same moment, the C–Br bond's electrons move onto bromine.",
+      "Halfway there: carbon is partly bonded to both oxygen and bromine, its three hydrogens lie flat, and the negative charge is shared.",
+      "Bromide leaves and the carbon's configuration inverts. One step and one transition state, so the rate depends on both reactants."
+    ];
+
+    function go(i) {
+      stages.forEach(function (s, n) { s.classList.toggle('is-current', n === i); });
+      buttons.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === i)); });
+      caption.textContent = captions[i];
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { go(Number(b.dataset.go)); });
+    });
+
+    // Draw arrows once on load
+    fig.classList.add('is-drawing');
+
+    // Mark past sessions and highlight the next one
+    var now = new Date();
+    var nextFound = false;
+    document.querySelectorAll('.schedule tr[data-date]').forEach(function (row) {
+      var end = new Date(row.dataset.date);
+      if (end < now) {
+        row.classList.add('is-past');
+      } else if (!nextFound) {
+        nextFound = true;
+        row.classList.add('is-next');
+        var sameDay = end.toDateString() === now.toDateString();
+        var tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = sameDay ? 'tonight' : 'next up';
+        row.cells[0].appendChild(tag);
+      }
+    });
+  })();
+</script>
+</body>
+</html>

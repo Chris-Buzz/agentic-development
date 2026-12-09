@@ -1,0 +1,46 @@
+[
+  {
+    "folder": "study-group",
+    "sentence": "Make a landing page for a study group.",
+    "runs": [
+      {
+        "skill": "none",
+        "folder": "no-skill",
+        "seconds": 82
+      },
+      {
+        "skill": "frontend",
+        "folder": "frontend-design",
+        "seconds": 190
+      },
+      {
+        "skill": "impeccable",
+        "folder": "impeccable",
+        "seconds": 381,
+        "note": "Impeccable first asked about the audience, goal, real content and stack. I answered: your call on all of it."
+      }
+    ]
+  },
+  {
+    "folder": "portfolio",
+    "sentence": "Make a portfolio page for a computer science student.",
+    "runs": [
+      {
+        "skill": "none",
+        "folder": "no-skill",
+        "seconds": 92
+      },
+      {
+        "skill": "frontend",
+        "folder": "frontend-design",
+        "seconds": 159
+      },
+      {
+        "skill": "impeccable",
+        "folder": "impeccable",
+        "seconds": 946,
+        "note": "Impeccable first asked about the audience, goal, real content and stack. I answered: your call on all of it."
+      }
+    ]
+  }
+]

@@ -1,0 +1,294 @@
+/* Tokens -------------------------------------------------------------- */
+:root {
+  --paper: #e8ebf0;
+  --ink: #1d2bb8;
+  --ink-soft: #4a54b8;
+  --visited: #c9ceee;
+  --rule: #b9bfe3;
+  --frontier: #ff4f8b;
+
+  --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --text: "Source Serif 4", Georgia, serif;
+
+  /* Perfect-fourth scale on an 18px base */
+  --step--1: 0.875rem;
+  --step-0: 1.125rem;
+  --step-1: 1.5rem;
+  --step-2: 2rem;
+  --step-3: clamp(2rem, 4vw, 2.67rem);
+  --step-hero: clamp(4.5rem, 17vw, 13rem);
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --measure: 62ch;
+}
+
+/* Base ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 3px; }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.88em;
+}
+
+::selection { background: var(--ink); color: var(--paper); }
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:focus { top: 1rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hero ---------------------------------------------------------------- */
+.hero {
+  padding: clamp(2rem, 6vw, 5rem) var(--gutter) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.name {
+  font-size: var(--step-hero);
+  font-weight: 800;
+  font-variation-settings: "wdth" 75;
+  font-stretch: 75%;
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  margin-left: -0.04em; /* optical alignment of the P stem */
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem 3rem;
+  align-items: start;
+}
+.intro > p { max-width: var(--measure); font-size: 1.25rem; }
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--display);
+  font-size: var(--step-0);
+  line-height: 1.9;
+}
+
+@media (min-width: 60rem) {
+  .intro { grid-template-columns: minmax(0, var(--measure)) auto; }
+}
+
+.maze-figure { margin: 0; }
+
+.maze {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.maze canvas {
+  display: block;
+  width: 100%;
+  height: clamp(14rem, 34vw, 26rem);
+}
+
+.maze-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-top: 0.75rem;
+  font-size: var(--step--1);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+#maze-stats { font-style: normal; font-variant-numeric: tabular-nums; }
+
+/* Sections ------------------------------------------------------------ */
+main { padding: 0 var(--gutter); }
+
+.section {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  border-top: 2px solid var(--ink);
+  margin-top: clamp(3rem, 8vw, 6rem);
+}
+.section + .section { margin-top: 0; }
+
+.section h2 {
+  font-size: var(--step-3);
+  font-variation-settings: "wdth" 75;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 60rem) {
+  .section { grid-template-columns: 16rem minmax(0, 1fr); gap: 3rem; }
+  .section h2 { position: sticky; top: 1.5rem; align-self: start; }
+}
+
+.section-body { max-width: 46rem; }
+
+.when {
+  font-family: var(--display);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Projects */
+.project {
+  display: grid;
+  gap: 0.6rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.project:first-child { padding-top: 0; }
+.project:last-child { border-bottom: 0; }
+
+.project header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.project h3 { font-size: var(--step-1); }
+.project--lead h3 {
+  font-size: var(--step-2);
+  font-variation-settings: "wdth" 75;
+  font-stretch: 75%;
+}
+
+.stack { font-style: italic; color: var(--ink-soft); }
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-family: var(--display);
+}
+
+/* Experience timeline */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--ink);
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 2.5rem 1.75rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+.timeline li:first-child::before { background: var(--ink); }
+.timeline h3 { font-size: var(--step-1); line-height: 1.2; }
+
+/* Coursework */
+.facts { margin: 0; display: grid; gap: 1.5rem; }
+.facts div { display: grid; gap: 0.25rem; }
+.facts dt { font-family: var(--display); font-weight: 700; }
+.facts dd { margin: 0; }
+
+@media (min-width: 40rem) {
+  .facts div { grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; }
+}
+
+/* Contact ------------------------------------------------------------- */
+.contact {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter) 2rem;
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+}
+.contact :focus-visible { outline-color: var(--paper); }
+
+.contact-line {
+  font-family: var(--display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  font-variation-settings: "wdth" 75;
+  font-stretch: 75%;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--paper);
+}
+.button:hover { background: var(--ink); color: var(--paper); }
+
+.colophon {
+  margin-top: 2rem;
+  font-size: var(--step--1);
+  font-style: italic;
+  opacity: 0.8;
+}

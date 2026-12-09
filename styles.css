@@ -1,0 +1,272 @@
+/* Agentic Development learning site.
+   The look follows the workshop deck: a paper ground, near-black ink, and one color per act
+   (Context cobalt, Skills green, Workflows orange). Phone first: one column, then a sticky
+   contents list beside the text from 1080px wide. */
+
+/* Colors and type shared by every section. The "-ink" act colors are darker versions used for
+   small text on paper, where the deck's bright act colors would be too light to read. */
+:root {
+  --paper: #F7F4ED;
+  --card: #FFFDF8;
+  --ink: #141311;
+  --soft: #4A463F;
+  --faint: #6A655C;
+  --line: #E3DDD1;
+  --code-bg: #161513;
+  --code-bar: #2A2825;
+  --code-text: #F2EEE6;
+  --code-dim: #9A958C;
+  --c1: #2F5BFF;
+  --c2: #0F8F63;
+  --c3: #E2560F;
+  --c1-ink: #2347D6;
+  --c2-ink: #0B7350;
+  --c3-ink: #B8430A;
+  --act: var(--ink);
+  --act-ink: var(--ink);
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+/* Each act section sets its own color, which headings, markers and borders inside it pick up */
+.act1 { --act: var(--c1); --act-ink: var(--c1-ink); }
+.act2 { --act: var(--c2); --act-ink: var(--c2-ink); }
+.act3 { --act: var(--c3); --act-ink: var(--c3-ink); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Anchored headings stop below the top edge instead of touching it */
+[id] { scroll-margin-top: 20px; }
+
+a { color: var(--act-ink); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2.5px; }
+:focus-visible { outline: 3px solid var(--c1); outline-offset: 2px; border-radius: 4px; }
+
+p { margin: 0 0 16px; }
+ul, ol { margin: 0 0 16px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+strong { font-weight: 700; }
+code { font-family: var(--mono); font-size: 0.88em; background: #EDE8DD; padding: 1px 5px; border-radius: 4px; }
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 12px; top: 12px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 10; }
+
+/* The three act colors as a thin strip along the top of the page on phones */
+.strip { display: flex; height: 8px; }
+.strip span { flex: 1; }
+.strip span:nth-child(1) { background: var(--c1); }
+.strip span:nth-child(2) { background: var(--c2); }
+.strip span:nth-child(3) { background: var(--c3); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 40px 20px 32px; }
+.hero-inner { max-width: 1120px; margin: 0 auto; }
+.kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: var(--soft); margin-bottom: 14px; }
+.hero h1 { font-size: 44px; font-weight: 800; line-height: 1.02; letter-spacing: -1.5px; margin: 0 0 12px; }
+.hero .sub { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 0 0 22px; }
+.hero .intro { font-size: 17px; color: var(--soft); max-width: 620px; }
+.hero .by { font-size: 15px; font-weight: 600; color: var(--soft); margin-top: 22px; }
+.hero .bars { display: none; }
+
+/* ---------- Page layout: contents list and main column ---------- */
+.layout { padding: 0 20px 48px; }
+.toc { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 40px; }
+.toc h2 { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); margin: 0 0 10px; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 0; }
+.toc a { display: block; padding: 6px 0; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.toc a:hover { text-decoration: underline; }
+.toc .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 10px; background: var(--ink); vertical-align: 0; }
+.toc .d1 { background: var(--c1); }
+.toc .d2 { background: var(--c2); }
+.toc .d3 { background: var(--c3); }
+.toc a.active { text-decoration: underline; text-decoration-thickness: 2px; }
+
+main { max-width: 760px; }
+
+/* ---------- Sections ---------- */
+section.block { margin-bottom: 56px; }
+h2.sec { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.6px; margin: 0 0 16px; }
+.lede { font-size: 19px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+
+/* Act opener: a block of the act's color with the act name large in white, like the deck's openers */
+.opener { background: var(--act); color: #fff; border-radius: 20px; padding: 28px 24px 30px; margin-bottom: 28px; }
+.opener .act-no { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; margin: 0 0 4px; }
+.opener h2 { font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; margin: 0 0 14px; }
+.opener p.line { font-size: 19px; font-weight: 700; line-height: 1.35; margin: 0; }
+
+/* A topic inside an act, numbered in the act's color */
+.topic { margin: 0 0 44px; }
+.topic h3 { font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.3px; margin: 0 0 12px; display: flex; gap: 12px; align-items: baseline; }
+.topic h3 .n { color: var(--act-ink); font-size: 16px; font-weight: 800; flex-shrink: 0; min-width: 28px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.03em; color: var(--act-ink); border: 2px solid var(--act); border-radius: 8px; padding: 2px 9px; margin: 0 0 12px; }
+
+/* Cards on paper */
+.cards { display: grid; gap: 14px; margin: 0 0 18px; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.card.on { border-color: var(--act); }
+.card h4 { font-size: 17px; font-weight: 800; margin: 0 0 6px; }
+.card p { margin: 0; color: var(--soft); font-size: 16px; }
+.card p.mono { font-family: var(--mono); font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.card .k { display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.03em; color: var(--act-ink); margin-bottom: 4px; }
+
+/* The four parts of a good ask, as a definition list */
+.parts { display: grid; gap: 10px; margin: 0 0 18px; }
+.parts div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline; }
+.parts dt { font-weight: 800; color: var(--act-ink); }
+.parts dd { margin: 0; color: var(--soft); }
+
+/* "At work" card for the IBM examples */
+.work { background: var(--card); border: 2px solid var(--line); border-left: 8px solid var(--act); border-radius: 16px; padding: 18px 20px; margin: 0 0 44px; }
+.work .k { font-size: 13px; font-weight: 800; letter-spacing: 0.03em; color: var(--act-ink); margin: 0 0 4px; }
+.work h3 { font-size: 20px; font-weight: 800; margin: 0 0 4px; }
+.work .role { font-size: 14px; font-weight: 600; color: var(--faint); margin: 0 0 10px; }
+.work p:last-child { margin-bottom: 0; }
+
+/* Short notes in a quieter box */
+.note { background: #EFEADF; border-radius: 12px; padding: 14px 16px; font-size: 15.5px; color: var(--soft); margin: 0 0 18px; }
+.note p:last-child { margin-bottom: 0; }
+
+/* ---------- Code and prompt boxes ---------- */
+.codebox { background: var(--code-bg); border-radius: 14px; overflow: hidden; margin: 0 0 18px; }
+.codebox .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--code-bar); padding: 8px 10px 8px 16px; }
+.codebox .file { font-family: var(--mono); font-size: 13px; color: #C9C4BA; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.codebox pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--code-text); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.codebox pre .dim { color: var(--code-dim); }
+.codebox pre .ok { color: #7FD8A8; }
+.codebox pre .bad { color: #FF9A85; }
+.codebox pre .struck { color: #FF9A85; text-decoration: line-through; }
+
+.prompt { background: var(--card); border: 2px solid var(--act); border-radius: 14px; margin: 0 0 14px; overflow: hidden; }
+.prompt .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px 0 16px; }
+.prompt .label { font-size: 13px; font-weight: 800; color: var(--act-ink); }
+.prompt pre { margin: 0; padding: 8px 16px 16px; font-family: var(--mono); font-size: 14px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Copy button, shared by code and prompt boxes. 40px tall so it is easy to tap. */
+.copy {
+  font-family: var(--sans); font-size: 13px; font-weight: 800;
+  min-height: 36px; min-width: 64px; padding: 6px 12px;
+  border-radius: 9px; border: 2px solid transparent; cursor: pointer;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+.codebox .copy { background: #3A3733; color: #F2EEE6; }
+.codebox .copy:hover { background: #4A4641; }
+.prompt .copy { background: var(--act); color: #fff; }
+.prompt .copy:hover { filter: brightness(0.92); }
+.copy.done { background: var(--c2) !important; color: #fff !important; }
+
+/* Two-up comparisons (a chatbot and an agent, a request and a lock) */
+.vs { display: grid; gap: 12px; margin: 0 0 18px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0 0 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; background: var(--card); border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; font-weight: 800; letter-spacing: 0.03em; color: var(--faint); }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+
+/* ---------- Diagrams ---------- */
+figure { margin: 0 0 22px; }
+figure.diagram { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 18px 12px 14px; }
+figure.diagram svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+figure.diagram.loop svg { max-width: 420px; }
+figure.diagram.window svg { max-width: 480px; }
+figure.diagram.flow svg { max-width: 440px; }
+figure.diagram.team svg { max-width: 440px; }
+figcaption { font-size: 14.5px; color: var(--faint); margin-top: 10px; padding: 0 8px; text-align: center; }
+svg text { font-family: var(--sans); }
+
+/* Eval results: one cell per real example, each labelled pass or miss in words */
+.evals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0 0 10px; }
+.evals span { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 10px; background: var(--act); color: #fff; font-weight: 800; font-size: 14px; }
+.evals span.miss { background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+.score { font-size: 22px; font-weight: 800; margin: 0 0 18px; }
+.score span { color: var(--act-ink); }
+
+/* Three access levels, from safest to most open */
+.ladder { display: grid; gap: 10px; margin: 0 0 18px; counter-reset: step; }
+.ladder div { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.ladder b { display: block; font-size: 16px; }
+.ladder span { color: var(--soft); font-size: 15.5px; }
+
+/* The issue with a hidden comment */
+.issue { background: var(--card); border: 2px solid var(--line); border-radius: 14px; overflow: hidden; margin: 0 0 14px; }
+.issue .head { padding: 12px 16px; border-bottom: 2px solid var(--line); font-weight: 800; }
+.issue .head span { color: var(--faint); font-weight: 600; }
+.issue .seen { padding: 12px 16px; color: var(--soft); margin: 0; }
+
+/* ---------- People and reading lists ---------- */
+.people { display: grid; gap: 14px; margin: 0 0 18px; }
+.person { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.person h3 { font-size: 19px; font-weight: 800; margin: 0 0 4px; }
+.person p { color: var(--soft); margin: 0 0 10px; font-size: 16px; }
+.person ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; font-weight: 600; }
+.person li { margin: 0; }
+
+.reading h3 { font-size: 17px; font-weight: 800; margin: 26px 0 10px; }
+.reading ul { list-style: none; padding: 0; }
+.reading li { margin: 0 0 14px; padding-left: 14px; border-left: 3px solid var(--line); }
+.reading li a { font-weight: 700; }
+.reading .src { font-size: 14px; color: var(--faint); }
+.reading .why { display: block; color: var(--soft); font-size: 15.5px; }
+
+/* ---------- About and footer ---------- */
+.about { background: var(--ink); color: #F2EEE6; border-radius: 20px; padding: 26px 24px; }
+.about h2 { color: #fff; }
+.about p { color: #D9D3C7; }
+.about a { color: #fff; }
+.about .fine { font-size: 14px; color: #ABA59A; margin: 18px 0 0; }
+
+footer { padding: 28px 20px 40px; font-size: 14px; color: var(--faint); }
+footer .inner { max-width: 1120px; margin: 0 auto; }
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 640px) {
+  .hero { padding: 56px 32px 40px; }
+  .hero h1 { font-size: 64px; letter-spacing: -2.5px; }
+  .hero .sub { font-size: 26px; }
+  .layout { padding: 0 32px 56px; }
+  .cards.three { grid-template-columns: repeat(3, 1fr); }
+  .cards.two, .vs { grid-template-columns: 1fr 1fr; }
+  .people { grid-template-columns: 1fr 1fr; }
+  .ladder { grid-template-columns: repeat(3, 1fr); }
+  .opener { padding: 40px 40px 42px; }
+  .opener h2 { font-size: 64px; letter-spacing: -2px; }
+  .codebox pre { font-size: 14px; white-space: pre; overflow-wrap: normal; }
+  h2.sec { font-size: 36px; }
+  .topic h3 { font-size: 24px; }
+}
+
+/* From 1080px the contents list sits in a sticky column at the left, and the hero shows the
+   deck cover's three tall act bars at the right */
+@media (min-width: 1080px) {
+  .strip { display: none; }
+  .hero { padding: 0 32px; }
+  .hero-inner { display: grid; grid-template-columns: 1fr 300px; gap: 64px; min-height: 480px; }
+  .hero-text { padding: 72px 0 56px; }
+  .hero h1 { font-size: 88px; letter-spacing: -3.5px; }
+  .hero .sub { font-size: 30px; }
+  .hero .intro { font-size: 18px; }
+  .hero .bars { display: flex; }
+  .hero .bars span { flex: 1; }
+  .hero .bars span:nth-child(1) { background: var(--c1); }
+  .hero .bars span:nth-child(2) { background: var(--c2); }
+  .hero .bars span:nth-child(3) { background: var(--c3); }
+  .layout { display: grid; grid-template-columns: 230px minmax(0, 760px); gap: 72px; max-width: 1184px; margin: 56px auto 0; }
+  .toc { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; margin: 0; background: transparent; border: 0; padding: 0; }
+  .toc a { font-size: 14.5px; padding: 5px 0; }
+  body { font-size: 17.5px; }
+}

@@ -19,7 +19,8 @@
         "seconds": 381,
         "note": "Impeccable first asked about the audience, goal, real content and stack. I answered: your call on all of it."
       }
-    ]
+    ],
+    "label": "Study group"
   },
   {
     "folder": "portfolio",
@@ -41,7 +42,8 @@
         "seconds": 946,
         "note": "Impeccable first asked about the audience, goal, real content and stack. I answered: your call on all of it. After the run I changed one CSS line so the project sections fit a phone screen."
       }
-    ]
+    ],
+    "label": "CS portfolio"
   },
   {
     "folder": "course",
@@ -63,7 +65,8 @@
         "seconds": 732,
         "note": "Impeccable first asked about the course and its students. I answered: your call on all of it."
       }
-    ]
+    ],
+    "label": "Course homepage"
   },
   {
     "folder": "coffee",
@@ -85,6 +88,7 @@
         "seconds": 911,
         "note": "Impeccable built this one without asking. My same one reply afterward led it to apply the fixes from its own review."
       }
-    ]
+    ],
+    "label": "Coffee shop menu"
   }
 ]

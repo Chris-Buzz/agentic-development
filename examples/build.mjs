@@ -59,7 +59,7 @@ function runCard(example, run) {
 
 /** Writes one example: the sentence, then its runs side by side. */
 function exampleSection(example) {
-  return `<section class="example">
+  return `<section class="example" id="${example.folder}">
   <p class="said">&ldquo;${escapeHtml(example.sentence)}&rdquo;</p>
   <div class="runs">
 ${example.runs.map((run) => runCard(example, run)).join('\n')}
@@ -90,7 +90,9 @@ const page = `<!DOCTYPE html>
   .ex-wrap .back { font-weight: 700; }
   .ex-wrap ul.skills { padding-left: 20px; margin: 0 0 32px; }
   .ex-wrap ul.skills li { margin: 0 0 6px; }
-  .example { border-top: 2px solid var(--line); padding: 28px 0 8px; }
+  .example { border-top: 2px solid var(--line); padding: 28px 0 8px; scroll-margin-top: 16px; }
+  .jump { font-weight: 700; margin: 0 0 24px; }
+  .jump a { margin-right: 14px; }
   .said { font-size: 22px; font-weight: 800; margin: 0 0 18px; }
   .runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
   .run { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px; }
@@ -116,6 +118,7 @@ const page = `<!DOCTYPE html>
   <ul class="skills">
 ${skillList}
   </ul>
+  <p class="jump">Jump to: ${examples.map((e) => `<a href="#${e.folder}">${escapeHtml(e.label)}</a>`).join(' ')}</p>
 ${examples.map(exampleSection).join('\n')}
   <p class="how">How these were made: Claude Code with Claude Opus 5.5. Impeccable's helper program was not installed, so it ran in its own documented fallback mode.</p>
   <h2 class="cmd-h">The exact prompts</h2>

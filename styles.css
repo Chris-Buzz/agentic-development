@@ -278,3 +278,8 @@ footer .inner { max-width: 1120px; margin: 0 auto; }
 /* White text on an act color uses the darker ink shade, so small labels (Act 2, Pass, Copy) reach 4.5:1 contrast */
 .opener, .prompt .copy, .evals span { background: var(--act-ink); }
 .copy.done { background: var(--c2-ink) !important; }
+
+/* Hero button that opens the live design examples */
+.hero .hero-links { margin: 22px 0 0; }
+.hero .hero-btn { display: inline-block; background: var(--ink); color: var(--card); font-weight: 800; font-size: 17px; padding: 12px 20px; border-radius: 12px; text-decoration: none; }
+.hero .hero-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }

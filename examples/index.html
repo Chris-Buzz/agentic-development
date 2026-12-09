@@ -16,7 +16,9 @@
   .ex-wrap .back { font-weight: 700; }
   .ex-wrap ul.skills { padding-left: 20px; margin: 0 0 32px; }
   .ex-wrap ul.skills li { margin: 0 0 6px; }
-  .example { border-top: 2px solid var(--line); padding: 28px 0 8px; }
+  .example { border-top: 2px solid var(--line); padding: 28px 0 8px; scroll-margin-top: 16px; }
+  .jump { font-weight: 700; margin: 0 0 24px; }
+  .jump a { margin-right: 14px; }
   .said { font-size: 22px; font-weight: 800; margin: 0 0 18px; }
   .runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
   .run { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px; }
@@ -44,7 +46,8 @@
 <li><b>frontend-design</b>: Anthropic’s design skill, from the official Claude Code plugin marketplace. <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design">Source</a></li>
 <li><b>Impeccable</b>: An open-source design skill by Paul Bakaus. It asks questions before it designs. <a href="https://github.com/pbakaus/impeccable">Source</a></li>
   </ul>
-<section class="example">
+  <p class="jump">Jump to: <a href="#study-group">Study group</a> <a href="#portfolio">CS portfolio</a> <a href="#course">Course homepage</a> <a href="#coffee">Coffee shop menu</a></p>
+<section class="example" id="study-group">
   <p class="said">&ldquo;Make a landing page for a study group.&rdquo;</p>
   <div class="runs">
 <article class="run">
@@ -67,7 +70,7 @@
 </article>
   </div>
 </section>
-<section class="example">
+<section class="example" id="portfolio">
   <p class="said">&ldquo;Make a portfolio page for a computer science student.&rdquo;</p>
   <div class="runs">
 <article class="run">
@@ -90,7 +93,7 @@
 </article>
   </div>
 </section>
-<section class="example">
+<section class="example" id="course">
   <p class="said">&ldquo;Make a homepage for an intro to programming course.&rdquo;</p>
   <div class="runs">
 <article class="run">
@@ -113,7 +116,7 @@
 </article>
   </div>
 </section>
-<section class="example">
+<section class="example" id="coffee">
   <p class="said">&ldquo;Make a menu page for a campus coffee shop.&rdquo;</p>
   <div class="runs">
 <article class="run">

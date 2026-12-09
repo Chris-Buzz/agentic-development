@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS 101: Introduction to Programming</title>
+  <meta name="description" content="Homepage for CS 101: Introduction to Programming — schedule, assignments, staff, and resources.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#" class="brand"><span class="brand-mark" aria-hidden="true">&gt;_</span> CS 101</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#announcements">Announcements</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#assignments">Assignments</a></li>
+        <li><a href="#staff">Staff</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Spring 2027 · 4 credits · No experience required</p>
+          <h1>Introduction to Programming</h1>
+          <p class="lead">
+            Learn to think computationally and write real programs in Python.
+            You'll go from <code>print("Hello, world!")</code> to building your own
+            interactive projects — no prior experience needed.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#syllabus">Read the Syllabus</a>
+            <a class="btn btn-secondary" href="#schedule">View Schedule</a>
+          </div>
+        </div>
+        <div class="code-card" aria-label="Example Python program">
+          <div class="code-card-bar"><span></span><span></span><span></span> <em>welcome.py</em></div>
+<pre><code><span class="k">def</span> <span class="f">greet</span>(name):
+    <span class="k">return</span> <span class="s">f"Welcome to CS 101, {name}!"</span>
+
+students = [<span class="s">"Ada"</span>, <span class="s">"Grace"</span>, <span class="s">"Alan"</span>]
+<span class="k">for</span> s <span class="k">in</span> students:
+    <span class="f">print</span>(greet(s))</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick facts -->
+    <section class="container facts" aria-label="Course logistics">
+      <div class="fact"><h2>Lectures</h2><p>Mon &amp; Wed<br>10:00–11:15 AM<br>Science Hall 120</p></div>
+      <div class="fact"><h2>Labs</h2><p>Fridays<br>Sections A–D<br>Computer Lab 3B</p></div>
+      <div class="fact"><h2>Office Hours</h2><p>Daily, see <a href="#staff">staff</a><br>In person &amp; online</p></div>
+      <div class="fact"><h2>Get Help</h2><p>Course forum<br>Replies within 24 hrs<br>on weekdays</p></div>
+    </section>
+
+    <!-- Announcements -->
+    <section id="announcements" class="section">
+      <div class="container">
+        <h2 class="section-title">Announcements</h2>
+        <ul class="announcements">
+          <li>
+            <time datetime="2027-01-18">Jan 18</time>
+            <div>
+              <h3>Welcome to CS 101!</h3>
+              <p>Before the first lab, install Python 3 and VS Code by following the <a href="#resources">setup guide</a>. Bring your laptop to Friday's lab.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2027-01-15">Jan 15</time>
+            <div>
+              <h3>Join the course forum</h3>
+              <p>All questions about assignments should go on the forum so everyone benefits from the answers.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- What you'll learn -->
+    <section id="syllabus" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">What You'll Learn</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🧩</div>
+            <h3>Problem Solving</h3>
+            <p>Break big problems into small steps and express them as algorithms.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🐍</div>
+            <h3>Python Fundamentals</h3>
+            <p>Variables, conditionals, loops, functions, lists, dictionaries, and files.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🐞</div>
+            <h3>Testing &amp; Debugging</h3>
+            <p>Read error messages, write tests, and track down bugs methodically.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🚀</div>
+            <h3>Building Projects</h3>
+            <p>Design and ship a final project of your own choosing.</p>
+          </article>
+        </div>
+        <div class="grading">
+          <h3>Grading</h3>
+          <ul class="grade-bars">
+            <li><span>Weekly assignments</span><span class="bar" style="--w:40%"></span><strong>40%</strong></li>
+            <li><span>Labs &amp; participation</span><span class="bar" style="--w:15%"></span><strong>15%</strong></li>
+            <li><span>Midterm exam</span><span class="bar" style="--w:15%"></span><strong>15%</strong></li>
+            <li><span>Final project</span><span class="bar" style="--w:30%"></span><strong>30%</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section id="schedule" class="section">
+      <div class="container">
+        <h2 class="section-title">Schedule</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Week</th><th scope="col">Topic</th><th scope="col">Readings</th><th scope="col">Due</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>What is programming? Setup &amp; first programs</td><td>Ch. 1</td><td>—</td></tr>
+              <tr><td>2</td><td>Variables, types, and expressions</td><td>Ch. 2</td><td>HW 1</td></tr>
+              <tr><td>3</td><td>Conditionals and Boolean logic</td><td>Ch. 3</td><td>HW 2</td></tr>
+              <tr><td>4</td><td>Loops and iteration</td><td>Ch. 4</td><td>HW 3</td></tr>
+              <tr><td>5</td><td>Functions and decomposition</td><td>Ch. 5</td><td>HW 4</td></tr>
+              <tr><td>6</td><td>Lists and strings</td><td>Ch. 6</td><td>HW 5</td></tr>
+              <tr><td>7</td><td>Review &amp; <strong>Midterm</strong></td><td>—</td><td>Midterm</td></tr>
+              <tr><td>8</td><td>Dictionaries and sets</td><td>Ch. 7</td><td>HW 6</td></tr>
+              <tr><td>9</td><td>Files and exceptions</td><td>Ch. 8</td><td>HW 7</td></tr>
+              <tr><td>10</td><td>Testing and debugging</td><td>Ch. 9</td><td>HW 8</td></tr>
+              <tr><td>11</td><td>Intro to objects and classes</td><td>Ch. 10</td><td>Project proposal</td></tr>
+              <tr><td>12</td><td>Recursion</td><td>Ch. 11</td><td>HW 9</td></tr>
+              <tr><td>13</td><td>Working with data &amp; libraries</td><td>Ch. 12</td><td>Project check-in</td></tr>
+              <tr><td>14</td><td>Project work &amp; presentations</td><td>—</td><td>Final project</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assignments -->
+    <section id="assignments" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Assignments</h2>
+        <ul class="assignments">
+          <li class="assignment">
+            <div>
+              <h3>HW 1: Hello, Python</h3>
+              <p>Write your first programs and practice with arithmetic and strings.</p>
+            </div>
+            <div class="assignment-meta">
+              <span class="badge badge-open">Open</span>
+              <span>Due <time datetime="2027-01-29">Fri, Jan 29</time></span>
+            </div>
+          </li>
+          <li class="assignment">
+            <div>
+              <h3>HW 2: Making Decisions</h3>
+              <p>Build a text adventure using conditionals.</p>
+            </div>
+            <div class="assignment-meta">
+              <span class="badge">Coming soon</span>
+              <span>Due <time datetime="2027-02-05">Fri, Feb 5</time></span>
+            </div>
+          </li>
+        </ul>
+        <p class="note">Late policy: you have <strong>4 late days</strong> to use across the semester, no questions asked.</p>
+      </div>
+    </section>
+
+    <!-- Staff -->
+    <section id="staff" class="section">
+      <div class="container">
+        <h2 class="section-title">Course Staff</h2>
+        <div class="staff">
+          <article class="person">
+            <div class="avatar" aria-hidden="true">IN</div>
+            <h3>Prof. Instructor Name</h3>
+            <p class="role">Instructor</p>
+            <p>Office hours: Tue 2–4 PM, Room 314</p>
+          </article>
+          <article class="person">
+            <div class="avatar" aria-hidden="true">TA</div>
+            <h3>TA Name</h3>
+            <p class="role">Teaching Assistant</p>
+            <p>Office hours: Mon 4–6 PM, Lab 3B</p>
+          </article>
+          <article class="person">
+            <div class="avatar" aria-hidden="true">TA</div>
+            <h3>TA Name</h3>
+            <p class="role">Teaching Assistant</p>
+            <p>Office hours: Thu 1–3 PM, Online</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Resources</h2>
+        <div class="resources">
+          <a class="resource" href="#">
+            <h3>Setup Guide</h3>
+            <p>Install Python 3 and VS Code on Windows, macOS, or Linux.</p>
+          </a>
+          <a class="resource" href="#">
+            <h3>Textbook</h3>
+            <p>Free online textbook — chapters are linked from the schedule.</p>
+          </a>
+          <a class="resource" href="#">
+            <h3>Course Forum</h3>
+            <p>Ask questions, find teammates, and get help from staff.</p>
+          </a>
+          <a class="resource" href="#">
+            <h3>Python Docs</h3>
+            <p>Official reference for the language and standard library.</p>
+          </a>
+          <a class="resource" href="#">
+            <h3>Academic Integrity</h3>
+            <p>What collaboration is allowed, and how to cite help you received.</p>
+          </a>
+          <a class="resource" href="#">
+            <h3>Accessibility</h3>
+            <p>Accommodations and support services available to you.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CS 101: Introduction to Programming · Spring 2027</p>
+      <p>Questions? Post on the course forum or come to office hours.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    links.addEventListener('click', e => {
+      if (e.target.tagName === 'A') {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>

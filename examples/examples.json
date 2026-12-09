@@ -42,5 +42,49 @@
         "note": "Impeccable first asked about the audience, goal, real content and stack. I answered: your call on all of it. After the run I changed one CSS line so the project sections fit a phone screen."
       }
     ]
+  },
+  {
+    "folder": "course",
+    "sentence": "Make a homepage for an intro to programming course.",
+    "runs": [
+      {
+        "skill": "none",
+        "folder": "no-skill",
+        "seconds": 86
+      },
+      {
+        "skill": "frontend",
+        "folder": "frontend-design",
+        "seconds": 158
+      },
+      {
+        "skill": "impeccable",
+        "folder": "impeccable",
+        "seconds": 732,
+        "note": "Impeccable first asked about the course and its students. I answered: your call on all of it."
+      }
+    ]
+  },
+  {
+    "folder": "coffee",
+    "sentence": "Make a menu page for a campus coffee shop.",
+    "runs": [
+      {
+        "skill": "none",
+        "folder": "no-skill",
+        "seconds": 86
+      },
+      {
+        "skill": "frontend",
+        "folder": "frontend-design",
+        "seconds": 208
+      },
+      {
+        "skill": "impeccable",
+        "folder": "impeccable",
+        "seconds": 911,
+        "note": "Impeccable built this one without asking. My same one reply afterward led it to apply the fixes from its own review."
+      }
+    ]
   }
 ]

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS 110: Introduction to Programming · Spring 2027</title>
+  <meta name="description" content="A first programming course for people who have never written code. Python, twelve weeks, and every week ends with a program that makes something you can see.">
+  <meta name="theme-color" content="#2440b8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232440b8'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23f5b82e'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23f5b82e'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%23ef6a8a'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%23ef6a8a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <p class="sample-note" role="note">
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.2M8 10.6v.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    Sample content: details, dates, names and links are placeholders.
+  </p>
+
+  <header class="masthead">
+    <a class="label" href="#top">
+      <span class="label__code">CS&nbsp;110</span>
+      <span class="label__name">Intro to Programming</span>
+    </a>
+    <nav aria-label="Course">
+      <ul class="nav">
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#who">Who it's for</a></li>
+        <li><a href="#how">How it runs</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--small" href="#register">Register</a>
+  </header>
+
+  <main id="main">
+    <!-- First viewport: the loom -->
+    <section class="loom" id="top" aria-labelledby="hero-title">
+      <div class="loom__head wrap">
+        <h1 id="hero-title">Write a few lines of Python. Watch them make something.</h1>
+        <p class="loom__lede">CS&nbsp;110 is a first course for people who have never programmed. Every week ends with a small program you can see working. Try one now: change a number on the card.</p>
+      </div>
+
+      <div class="cloth-band">
+        <canvas class="cloth" id="cloth" role="img" aria-label="Woven cloth produced by the program on the card."></canvas>
+
+        <div class="wrap cloth-band__inner">
+          <form class="card" id="pattern-card" aria-labelledby="card-title" onsubmit="return false">
+            <div class="card__holes" aria-hidden="true"></div>
+            <div class="card__top">
+              <h2 class="card__title" id="card-title">pattern.py</h2>
+              <span class="card__hint">Week 3 lab</span>
+            </div>
+<pre class="code" aria-describedby="card-help"><code><span class="kw">for</span> row <span class="kw">in</span> <span class="fn">range</span>(rows):
+    <span class="kw">for</span> col <span class="kw">in</span> <span class="fn">range</span>(cols):
+        cell = <select id="expr" class="tok tok--select" aria-label="Expression for cell">
+  <option value="sum">row + col</option>
+  <option value="diff">row - col</option>
+  <option value="prod">row * col</option>
+  <option value="blocks">row // 3 + col // 3</option>
+  <option value="circle">row**2 + col**2</option>
+  <option value="col">col</option>
+</select>
+        <span class="kw">if</span> cell % <input id="mod" class="tok tok--num" type="number" inputmode="numeric" value="6" min="0" max="40" aria-label="Divide by (modulo)"> &lt; <input id="width" class="tok tok--num" type="number" inputmode="numeric" value="3" min="0" max="40" aria-label="Less than">:
+            weave(row, col, <select id="colorA" class="tok tok--select tok--str" aria-label="Thread color on top">
+  <option value="saffron" selected>"saffron"</option>
+  <option value="pink">"pink"</option>
+  <option value="white">"white"</option>
+  <option value="ink">"ink"</option>
+</select>)
+        <span class="kw">else</span>:
+            weave(row, col, <select id="colorB" class="tok tok--select tok--str" aria-label="Thread color underneath">
+  <option value="saffron">"saffron"</option>
+  <option value="pink" selected>"pink"</option>
+  <option value="white">"white"</option>
+  <option value="ink">"ink"</option>
+</select>)</code></pre>
+            <p class="card__help" id="card-help">Each square of cloth is one <code>row</code>, <code>col</code> pair. The program works out <code>cell</code>, then the <code>if</code> picks which thread goes on top.</p>
+            <p class="card__error" id="card-error" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <form class="register wrap" id="register" action="https://registrar.example.edu/enroll" method="get" aria-labelledby="register-title">
+        <h2 class="register__title" id="register-title">Pick a section <span>Spring 2027 · starts January 19</span></h2>
+        <fieldset class="sections">
+          <legend class="visually-hidden">Section</legend>
+          <label class="section-chip">
+            <input type="radio" name="section" value="CS110-A" checked>
+            <span class="section-chip__name">Section A</span>
+            <span class="section-chip__time">Mon &amp; Wed 10:00 · lab Fri 10:00</span>
+          </label>
+          <label class="section-chip">
+            <input type="radio" name="section" value="CS110-B">
+            <span class="section-chip__name">Section B</span>
+            <span class="section-chip__time">Tue &amp; Thu 14:00 · lab Fri 14:00</span>
+          </label>
+          <label class="section-chip">
+            <input type="radio" name="section" value="CS110-C">
+            <span class="section-chip__name">Section C, online</span>
+            <span class="section-chip__time">Recorded lectures · live lab Fri 12:00</span>
+          </label>
+        </fieldset>
+        <button class="btn" type="submit">
+          Register for this section
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="register__fine">Opens the registrar's enrollment page (sample link). No prior experience or prerequisite courses are required.</p>
+      </form>
+    </section>
+
+    <!-- Schedule -->
+    <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="schedule-title">Twelve weeks. Something new on screen every Friday.</h2>
+          <p>Each week adds one idea to the last. The swatch beside every week was woven by that week's lab program.</p>
+        </div>
+        <ol class="weeks" id="weeks"></ol>
+      </div>
+    </section>
+
+    <!-- Who it's for -->
+    <section class="who" id="who" aria-labelledby="who-title">
+      <div class="wrap who__grid">
+        <div>
+          <h2 id="who-title">You don't have to be a “math person.”</h2>
+          <p class="who__lede">If you can follow a recipe and notice when something looks wrong, you have what this course needs. We start at <code>print("hello")</code> and go one step at a time.</p>
+        </div>
+        <div class="needs">
+          <div class="needs__col">
+            <h3>You'll need</h3>
+            <ul class="ticks">
+              <li>A laptop running Windows, macOS, Linux or ChromeOS. Campus lab machines work too.</li>
+              <li>About 8 to 10 hours a week, including class.</li>
+              <li>Willingness to be wrong out loud. Mistakes are how programs get written.</li>
+            </ul>
+          </div>
+          <div class="needs__col">
+            <h3>You won't need</h3>
+            <ul class="crosses">
+              <li>Any programming experience.</li>
+              <li>Calculus, or any math beyond arithmetic.</li>
+              <li>To buy anything. All software is free.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it runs -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="how-title">How the course runs</h2>
+          <p>Two lectures, one lab and one problem set each week. Labs are done in pairs, in class, with staff in the room.</p>
+        </div>
+
+        <div class="how__grid">
+          <div class="grading">
+            <h3>How you're graded</h3>
+            <div class="grade-bar" role="img" aria-label="Grade breakdown: weekly labs 30 percent, problem sets 30 percent, final project 25 percent, participation 15 percent.">
+              <span style="--w:30" data-thread="saffron"></span>
+              <span style="--w:30" data-thread="pink"></span>
+              <span style="--w:25" data-thread="cobalt"></span>
+              <span style="--w:15" data-thread="ink"></span>
+            </div>
+            <dl class="grade-list">
+              <div><dt><i data-thread="saffron"></i>Weekly labs</dt><dd>30%</dd></div>
+              <div><dt><i data-thread="pink"></i>Problem sets</dt><dd>30%</dd></div>
+              <div><dt><i data-thread="cobalt"></i>Final project</dt><dd>25%</dd></div>
+              <div><dt><i data-thread="ink"></i>Participation</dt><dd>15%</dd></div>
+            </dl>
+            <p class="small">No exams. Your lowest two labs are dropped. Each problem set can be handed in up to three days late, no questions asked, twice per term.</p>
+          </div>
+
+          <div class="staff">
+            <h3>People and office hours <span class="tag">Sample names</span></h3>
+            <ul class="people">
+              <li>
+                <span class="people__name">Dr. Rosa Lindqvist</span>
+                <span class="people__role">Instructor</span>
+                <span class="people__hours">Tue 11:00–12:30 · Room 204</span>
+              </li>
+              <li>
+                <span class="people__name">Sam Okafor</span>
+                <span class="people__role">Teaching assistant</span>
+                <span class="people__hours">Mon 16:00–18:00 · Lab 1</span>
+              </li>
+              <li>
+                <span class="people__name">Mei Tanaka</span>
+                <span class="people__role">Teaching assistant</span>
+                <span class="people__hours">Wed 13:00–15:00 · Lab 1</span>
+              </li>
+              <li>
+                <span class="people__name">Jordan Reyes</span>
+                <span class="people__role">Teaching assistant</span>
+                <span class="people__hours">Thu 18:00–20:00 · Online</span>
+              </li>
+            </ul>
+            <p class="small">Questions outside office hours go on the course forum. Staff answer within one working day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <h2 id="faq-title">Questions people ask before signing up</h2>
+        <div class="faq__list">
+          <details>
+            <summary>Why Python?</summary>
+            <p>It reads close to plain English, it's free, and it's used everywhere from biology labs to animation studios. The ideas you learn (loops, conditions, functions, data) carry over to any language you pick up next.</p>
+          </details>
+          <details>
+            <summary>I tried to learn to code before and gave up. Is this different?</summary>
+            <p>Most people quit when they're stuck alone with an error message. Here, labs happen in class with staff beside you, and Week 7 is spent entirely on reading errors and fixing broken programs.</p>
+          </details>
+          <details>
+            <summary>Can I take the online section if I'm on campus?</summary>
+            <p>Yes. Section C has the same assignments and grading. You can also come to in-person office hours.</p>
+          </details>
+          <details>
+            <summary>What can I take after this?</summary>
+            <p>CS 120 (Data Structures) and CS 130 (Programming for the Sciences) both list CS 110 as their only prerequisite. These course numbers are samples.</p>
+          </details>
+          <details>
+            <summary>What if I fall behind?</summary>
+            <p>Talk to any staff member early. Two late passes, two dropped labs, and recorded lectures are built in so one bad week doesn't sink your term.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section class="close" aria-labelledby="close-title">
+      <canvas class="cloth cloth--close" id="cloth-close" aria-hidden="true"></canvas>
+      <div class="wrap close__inner">
+        <h2 id="close-title">Your first program is twelve weeks away. Or one click.</h2>
+        <p>Registration for Spring 2027 closes January 12. Section sizes are capped at 40 so labs stay small.</p>
+        <a class="btn" href="#register">Choose a section</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p><strong>CS 110: Introduction to Programming</strong> · Department of Computer Science (sample)</p>
+      <p>Questions: <a href="mailto:cs110@example.edu">cs110@example.edu</a> · Accessibility accommodations: <a href="mailto:access@example.edu">access@example.edu</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

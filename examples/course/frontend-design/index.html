@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming from Zero — an intro to programming course</title>
+<meta name="description" content="A ten-week, beginner-friendly introduction to programming with Python. No experience needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F7FB;
+    --ink: #1A2240;
+    --slate: #59627E;
+    --cobalt: #2C46F0;
+    --cobalt-dark: #1F33B8;
+    --highlight: #FFE14D;
+    --rule: #DDE2EE;
+    --panel: #1A2240;
+    --panel-text: #E6E9F5;
+    --panel-dim: #8E97B8;
+
+    --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    --mono: "Atkinson Hyperlegible Mono", ui-monospace, Consolas, monospace;
+
+    /* modular scale, ratio 1.25 */
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.3rem;
+    --step-2: 1.65rem;
+    --step-3: 2.1rem;
+    --step-4: clamp(2.4rem, 5vw + 0.5rem, 3.9rem);
+
+    --wrap: 72rem;
+    --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: var(--step-0);
+    line-height: 1.55;
+  }
+  img { max-width: 100%; }
+  a { color: var(--cobalt); text-underline-offset: 0.18em; }
+  a:hover { color: var(--cobalt-dark); }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.015em; }
+  h2 { font-size: var(--step-3); font-weight: 800; }
+  h3 { font-size: var(--step-1); font-weight: 600; }
+  p { margin: 0; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font: 600 var(--step-0)/1 var(--sans);
+    padding: .95rem 1.4rem;
+    border-radius: 10px;
+    border: 2px solid var(--cobalt);
+    background: var(--cobalt); color: #fff;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--cobalt-dark); border-color: var(--cobalt-dark); color: #fff; }
+  .btn-quiet { background: transparent; color: var(--cobalt); }
+  .btn-quiet:hover { background: rgba(44, 70, 240, .08); color: var(--cobalt-dark); }
+
+  /* ---------- Header ---------- */
+  .site-header { border-bottom: 1px solid var(--rule); }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 4.25rem;
+  }
+  .brand { font-weight: 800; font-size: var(--step-1); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  .brand span { font-family: var(--mono); font-weight: 600; color: var(--cobalt); }
+  .site-nav { display: flex; align-items: center; gap: 1.75rem; }
+  .site-nav a:not(.btn) { color: var(--ink); text-decoration: none; }
+  .site-nav a:not(.btn):hover { text-decoration: underline; }
+  .site-nav .btn { padding: .65rem 1rem; font-size: var(--step--1); }
+  @media (max-width: 720px) { .site-nav a:not(.btn) { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: clamp(3rem, 8vw, 6rem) 0 clamp(3.5rem, 8vw, 6.5rem); }
+  .hero .wrap {
+    display: grid; gap: clamp(2.5rem, 5vw, 4.5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+  }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.03em; max-width: 13ch; }
+  .hero .lede { margin-top: 1.4rem; font-size: var(--step-1); line-height: 1.45; color: var(--slate); max-width: 34ch; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .hero .fine { margin-top: 1.25rem; font-size: var(--step--1); color: var(--slate); }
+
+  /* ---------- Runnable code panel ---------- */
+  .runner {
+    background: var(--panel); color: var(--panel-text);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(26,34,64,.04), 0 24px 48px -24px rgba(26,34,64,.45);
+  }
+  .runner-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .85rem 1rem .85rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .runner-bar p { font-size: var(--step--1); color: var(--panel-dim); }
+  .run-btn {
+    font: 600 var(--step--1)/1 var(--sans);
+    background: var(--highlight); color: var(--ink);
+    border: 0; border-radius: 8px; padding: .65rem 1.1rem; cursor: pointer;
+    display: inline-flex; align-items: center; gap: .5rem;
+  }
+  .run-btn svg { width: .8em; height: .8em; }
+  .run-btn:hover { background: #FFEA80; }
+  .run-btn:disabled { opacity: .6; cursor: progress; }
+  .run-btn:focus-visible { outline-color: var(--highlight); }
+
+  .code {
+    margin: 0; padding: 1rem 0;
+    font-family: var(--mono); font-size: clamp(.9rem, 1.6vw, 1.02rem); line-height: 1.9;
+    counter-reset: line;
+    list-style: none;
+  }
+  .code li {
+    display: flex; white-space: pre;
+    padding: 0 1.25rem 0 0;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .code li::before {
+    counter-increment: line; content: counter(line);
+    width: 3rem; flex: none; text-align: right; padding-right: 1.25rem;
+    color: var(--panel-dim); opacity: .7;
+  }
+  .code li.is-running { background: var(--highlight); color: var(--ink); }
+  .code li.is-running::before { color: var(--ink); opacity: .6; }
+  .code li.is-running .k, .code li.is-running .s, .code li.is-running .n, .code li.is-running .f { color: var(--ink); }
+  .k { color: #A9B6FF; }     /* keyword */
+  .f { color: #8FD9C8; }     /* built-in function */
+  .s { color: #FFD7A1; }     /* string */
+  .n { color: #F5A3C7; }     /* number */
+
+  .code input {
+    font: inherit; color: inherit;
+    background: rgba(255,255,255,.07);
+    border: 0; border-bottom: 2px dashed rgba(255,215,161,.6);
+    padding: 0 .15em; margin: 0; border-radius: 3px 3px 0 0;
+    min-width: 1.5ch;
+  }
+  .code input.num { border-bottom-color: rgba(245,163,199,.6); width: 2.2ch; text-align: center; -moz-appearance: textfield; }
+  .code input.num::-webkit-inner-spin-button, .code input.num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .code input:focus-visible { outline: 2px solid var(--highlight); outline-offset: 1px; }
+  .code li.is-running input { background: rgba(26,34,64,.08); }
+
+  .output {
+    border-top: 1px solid rgba(255,255,255,.08);
+    background: #141A33;
+    padding: 1rem 1.25rem 1.25rem;
+    min-height: 9.5rem;
+  }
+  .output h3 { font-size: var(--step--1); font-weight: 600; color: var(--panel-dim); margin-bottom: .4rem; letter-spacing: 0; }
+  .output pre {
+    margin: 0; font-family: var(--mono); font-size: clamp(.9rem, 1.6vw, 1.02rem); line-height: 1.7;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .output .hint { color: var(--panel-dim); font-family: var(--sans); font-size: var(--step--1); }
+  .runner-note { padding: .9rem 1.25rem; font-size: var(--step--1); color: var(--panel-dim); border-top: 1px solid rgba(255,255,255,.08); }
+
+  /* ---------- Section rhythm ---------- */
+  .section { padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--rule); }
+  .section-intro p { margin-top: 1rem; color: var(--slate); max-width: 38ch; font-size: var(--step-1); line-height: 1.45; }
+
+  /* ---------- Syllabus timeline ---------- */
+  .syllabus .wrap {
+    display: grid; gap: clamp(2rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    align-items: start;
+  }
+  @media (max-width: 900px) { .syllabus .wrap { grid-template-columns: 1fr; } }
+  .syllabus .section-intro { position: sticky; top: 2rem; }
+  @media (max-width: 900px) { .syllabus .section-intro { position: static; } }
+
+  .weeks { list-style: none; margin: 0; padding: 0; position: relative; }
+  .weeks::before {
+    content: ""; position: absolute; left: 1.4rem; top: 1.2rem; bottom: 1.2rem;
+    width: 2px; background: var(--rule);
+  }
+  .week {
+    position: relative;
+    display: grid; grid-template-columns: 2.8rem 1fr; column-gap: 1.25rem;
+    padding: 0 0 2.1rem;
+  }
+  .week:last-child { padding-bottom: 0; }
+  .week-num {
+    position: relative; z-index: 1;
+    width: 2.8rem; height: 2.8rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--paper); border: 2px solid var(--ink);
+    font-weight: 800; font-size: var(--step-0);
+  }
+  .week:last-child .week-num { background: var(--ink); color: var(--paper); }
+  .week-body { padding-top: .35rem; }
+  .week-body .when { font-size: var(--step--1); color: var(--slate); }
+  .week-body h3 { margin-top: .1rem; }
+  .week-body p { margin-top: .4rem; color: var(--slate); max-width: 52ch; }
+  .week-body code { font-family: var(--mono); font-size: .92em; color: var(--ink); background: #E9ECF6; padding: .05em .3em; border-radius: 4px; }
+  .week-body .build { margin-top: .55rem; color: var(--ink); }
+  .week-body .build strong { font-weight: 600; }
+
+  /* ---------- Practical details ---------- */
+  .details h2 { max-width: 20ch; }
+  .facts {
+    margin: 2.5rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 2px solid var(--ink);
+  }
+  @media (max-width: 900px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
+  .fact { padding: 1.25rem 1.5rem 1.25rem 0; border-bottom: 1px solid var(--rule); }
+  .fact dt { font-weight: 800; font-size: var(--step-1); }
+  .fact dd { margin: .35rem 0 0; color: var(--slate); max-width: 28ch; }
+
+  .instructor {
+    margin-top: 3.5rem;
+    display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center;
+    max-width: 46rem;
+  }
+  .avatar {
+    width: 5.5rem; height: 5.5rem; border-radius: 50%;
+    background: var(--highlight); color: var(--ink);
+    display: grid; place-items: center; font-weight: 800; font-size: var(--step-2);
+  }
+  .instructor p { color: var(--slate); }
+  .instructor p strong { color: var(--ink); }
+
+  /* ---------- FAQ ---------- */
+  .faq .wrap { max-width: 50rem; }
+  .faq-list { margin-top: 2rem; border-top: 1px solid var(--rule); }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary {
+    cursor: pointer; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.25rem 0;
+    font-weight: 600; font-size: var(--step-1);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; flex: none; width: .7rem; height: .7rem;
+    border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+    transform: rotate(45deg) translateY(-25%);
+    transition: transform .2s ease;
+  }
+  .faq details[open] summary::after { transform: rotate(-135deg) translateY(-25%); }
+  .faq details p { padding: 0 0 1.4rem; color: var(--slate); max-width: 62ch; }
+
+  /* ---------- Closing CTA ---------- */
+  .closing { background: var(--ink); color: var(--paper); padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+  .closing .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; }
+  .closing h2 { max-width: 16ch; }
+  .closing p { margin-top: 1rem; color: #B9C0DA; max-width: 40ch; }
+  .closing code { font-family: var(--mono); background: rgba(255,255,255,.1); padding: .1em .35em; border-radius: 4px; color: var(--highlight); }
+  .closing .btn { background: var(--highlight); border-color: var(--highlight); color: var(--ink); }
+  .closing .btn:hover { background: #FFEA80; border-color: #FFEA80; }
+  .closing :focus-visible { outline-color: var(--highlight); }
+
+  .site-footer { padding: 2rem 0 2.5rem; font-size: var(--step--1); color: var(--slate); }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#">Programming from Zero<span>()</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#syllabus">Syllabus</a>
+      <a href="#details">How it works</a>
+      <a href="#faq">Questions</a>
+      <a class="btn" href="#start">Start lesson 1</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Write your first program in the next five minutes.</h1>
+        <p class="lede">A ten-week introduction to programming with Python, for people who have never written a line of code.</p>
+        <div class="actions">
+          <a class="btn" href="#start">Start lesson 1</a>
+          <a class="btn btn-quiet" href="#syllabus">See the syllabus</a>
+        </div>
+        <p class="fine">Free. Runs in your browser. Next cohort starts January 25, 2027.</p>
+      </div>
+
+      <div class="runner" aria-labelledby="runner-title">
+        <div class="runner-bar">
+          <p id="runner-title">hello.py</p>
+          <button class="run-btn" id="run" type="button">
+            <svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>
+            Run program
+          </button>
+        </div>
+        <ol class="code" id="code">
+          <li data-line="1"><span>name = <span class="s">"</span><input id="in-name" class="s" type="text" value="Ada" maxlength="20" spellcheck="false" aria-label="Value of name" size="3"><span class="s">"</span></span></li>
+          <li data-line="2"><span>times = <input id="in-times" class="n num" type="text" inputmode="numeric" value="3" maxlength="1" aria-label="Value of times, from 1 to 9"></span></li>
+          <li data-line="3"><span> </span></li>
+          <li data-line="4"><span><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(times):</span></li>
+          <li data-line="5"><span>    <span class="f">print</span>(<span class="s">"Hello,"</span>, name)</span></li>
+          <li data-line="6"><span> </span></li>
+          <li data-line="7"><span><span class="f">print</span>(<span class="s">"You just ran a loop."</span>)</span></li>
+        </ol>
+        <div class="output">
+          <h3>Output</h3>
+          <pre id="out" aria-live="polite"><span class="hint">Change the name or the number, then press Run program.</span></pre>
+        </div>
+        <p class="runner-note">The yellow line is the one Python is running right now. By the end of week 1, you'll be able to read every line here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section syllabus" id="syllabus">
+    <div class="wrap">
+      <div class="section-intro">
+        <h2>Ten weeks, ten small programs.</h2>
+        <p>Each week covers one idea and ends with something you built yourself. Every week builds on the one before it.</p>
+      </div>
+
+      <ol class="weeks">
+        <li class="week">
+          <span class="week-num" aria-hidden="true">1</span>
+          <div class="week-body">
+            <p class="when">Week 1</p>
+            <h3>Your first program</h3>
+            <p>Running code, printing text, and reading an error message without panicking.</p>
+            <p class="build"><strong>You'll build:</strong> a greeting card that prints in the terminal.</p>
+          </div>
+        </li>
+        <li class="week">
+          <span class="week-num" aria-hidden="true">2</span>
+          <div class="week-body">
+            <p class="when">Week 2</p>
+            <h3>Variables and values</h3>
+            <p>Storing numbers and text, doing arithmetic, and asking the user for input.</p>
+            <p class="build"><strong>You'll build:</strong> a tip calculator for splitting a bill.</p>
+          </div>
+        </li>
+        <li class="week">
+          <span class="week-num" aria-hidden="true">3</span>
+          <div class="week-body">
+            <p class="when">Week 3</p>
+            <h3>Making decisions</h3>
+            <p>Using <code>if</code>, <code>elif</code> and <code>else</code> so your program can respond differently to different input.</p>
+            <p class="build"><strong>You'll build:</strong> a number-guessing game.</p>
+          </div>
+        </li>
+        <li class="week">
+          <span class="week-num" aria-hidden="true">4</span>
+          <div class="week-body">
+            <p class="when">Week 4</p>
+            <h3>Repeating things</h3>
+            <p>Using <code>for</code> and <code>while</code> loops to let the computer do repetitive work.</p>
+            <p class="build"><strong>You'll build:</strong> a times-table printer.</p>
+          </div>
+        </li>
+        <li class="week">
+          <span class="week-num" aria-hidden="true">5</span>
+          <div class="week-body">
+            <p class="when">Week 5</p>
+            <h3>Functions</h3>
+            <p>Naming a piece of code so you can reuse it, and splitting a big problem into small ones.</p>
+            <p class="build"><strong>You'll build:</strong> a recipe unit converter.</p>
+          </div>
+        </li>
+        <li class="week">
+          <span class="week-num" aria-hidden="true">6</span>
+          <div class="week-body">
+            <p class="when">Week 6</p>
+            <h3>Lists</h3>
+            <p>Keeping many values together, and adding to, sorting and searching through them.</p>
+            <p class="build"><strong>You'll build:</strong> a to-do list you control from the keyboard.</p>
+          </div>
+        </li>
+        <li class="week">
+          <span class="week-num" aria-hidden="true">7</span>
+          <div class="week-body">
+            <p class="when">Week 7</p>
+            <h3>Dictionaries</h3>
+            <p>Looking things up by name, and counting things.</p>
+            <p class="build"><strong>You'll build:</strong> a word counter that finds the most-used words in a book chapter.</p>
+          </div>
+        </li>
+        <li class="week">
+          <span class="week-num" aria-hidden="true">8</span>
+          <div class="week-body">
+            <p class="when">Week 8</p>
+            <h3>Working with files</h3>
+            <p>Reading real data from a file and saving your results.</p>
+            <p class="build"><strong>You'll build:</strong> a tool that finds the hottest day in a year of weather data.</p>
+          </div>
+        </li>
+        <li class="week">
+          <span class="week-num" aria-hidden="true">9</span>
+          <div class="week-body">
+            <p class="when">Week 9</p>
+            <h3>Debugging and testing</h3>
+            <p>Finding out why a program is wrong, and writing checks so the same mistake can't come back.</p>
+            <p class="build"><strong>You'll build:</strong> working versions of three broken programs.</p>
+          </div>
+        </li>
+        <li class="week">
+          <span class="week-num" aria-hidden="true">10</span>
+          <div class="week-body">
+            <p class="when">Week 10</p>
+            <h3>Your own project</h3>
+            <p>Pick something you want to exist, plan it, build it, and show it to the class.</p>
+            <p class="build"><strong>You'll build:</strong> anything you like.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section details" id="details">
+    <div class="wrap">
+      <h2>Designed for people with jobs, kids and no free evenings.</h2>
+      <dl class="facts">
+        <div class="fact">
+          <dt>5 hours a week</dt>
+          <dd>One 90-minute live session, plus exercises you do whenever suits you.</dd>
+        </div>
+        <div class="fact">
+          <dt>Tuesdays, 6:30 pm</dt>
+          <dd>Live sessions are recorded, so you can catch up if you miss one.</dd>
+        </div>
+        <div class="fact">
+          <dt>Just a browser</dt>
+          <dd>You code in the browser for the first four weeks. We install Python together in week 5.</dd>
+        </div>
+        <div class="fact">
+          <dt>Real people</dt>
+          <dd>Office hours twice a week and a forum where questions get answered within a day.</dd>
+        </div>
+      </dl>
+
+      <div class="instructor">
+        <div class="avatar" aria-hidden="true">MO</div>
+        <p><strong>Taught by Maya Okafor</strong>, who switched careers from nursing to software at 34 and has taught this course to over 2,000 beginners since. She still remembers what it felt like to not know what a variable was.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="wrap">
+      <h2>Questions people ask before starting</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Do I need to be good at math?</summary>
+          <p>No. If you can work out a tip on a restaurant bill, you have all the math this course uses. Programming is much more about breaking problems into steps than about numbers.</p>
+        </details>
+        <details>
+          <summary>Why Python?</summary>
+          <p>Python reads almost like English, so you spend your time learning how to think like a programmer instead of fighting punctuation. Everything you learn here carries over to other languages.</p>
+        </details>
+        <details>
+          <summary>What if I fall behind?</summary>
+          <p>Every session is recorded and every exercise stays open until the course ends. Lots of people do two weeks in one go after a busy stretch.</p>
+        </details>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. Lessons, exercises, live sessions and office hours are all free. An optional certificate costs $49 if you want one for your résumé.</p>
+        </details>
+        <details>
+          <summary>What can I do after the course?</summary>
+          <p>You'll be ready for a second course in web development, data analysis or automation, and you'll be able to write small tools that save you time at work.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="start">
+    <div class="wrap">
+      <div>
+        <h2>Lesson 1 takes about 40 minutes.</h2>
+        <p>By the end of it you'll have written <code>print("Hello")</code>, broken it on purpose, and fixed it.</p>
+      </div>
+      <a class="btn" href="#">Start lesson 1</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Programming from Zero, Spring 2027 cohort</p>
+    <p><a href="mailto:hello@example.com">Contact the course team</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const runBtn = document.getElementById('run');
+  const out = document.getElementById('out');
+  const nameIn = document.getElementById('in-name');
+  const timesIn = document.getElementById('in-times');
+  const line = n => document.querySelector(`#code li[data-line="${n}"]`);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STEP = reduce ? 0 : 420;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // Keep the name input sized to its contents
+  const fit = () => { nameIn.size = Math.max(1, nameIn.value.length); };
+  nameIn.addEventListener('input', fit); fit();
+
+  // Only allow digits 1-9
+  timesIn.addEventListener('input', () => {
+    timesIn.value = timesIn.value.replace(/[^1-9]/g, '').slice(0, 1);
+  });
+
+  const highlight = n => {
+    document.querySelectorAll('#code li.is-running').forEach(li => li.classList.remove('is-running'));
+    if (n) line(n).classList.add('is-running');
+  };
+
+  const print = text => {
+    const hint = out.querySelector('.hint');
+    if (hint) hint.remove();
+    out.append(text + '\n');
+  };
+
+  runBtn.addEventListener('click', async () => {
+    const name = nameIn.value;
+    const raw = timesIn.value;
+    out.textContent = '';
+    runBtn.disabled = true;
+
+    if (!/^[1-9]$/.test(raw)) {
+      highlight(2);
+      out.textContent = 'Line 2: times needs a whole number from 1 to 9. Type one in and run the program again.';
+      runBtn.disabled = false;
+      return;
+    }
+    const times = Number(raw);
+
+    highlight(1); await wait(STEP);
+    highlight(2); await wait(STEP);
+    for (let i = 0; i < times; i++) {
+      highlight(4); await wait(STEP);
+      highlight(5); print(`Hello, ${name}`); await wait(STEP);
+    }
+    highlight(4); await wait(STEP);
+    highlight(7); print('You just ran a loop.'); await wait(STEP * 1.5);
+    highlight(null);
+    runBtn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>

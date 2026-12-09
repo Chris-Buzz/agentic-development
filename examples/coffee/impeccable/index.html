@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu · Office Hours Coffee (sample)</title>
+  <meta name="description" content="Sample menu for the Office Hours campus coffee bar: espresso, brewed coffee, tea and pastries, with prices and hours.">
+  <meta name="theme-color" content="#135436">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!--
+    SAMPLE CONTENT
+    The shop name, location, hours, every item, note and price on this page are
+    placeholders. To change the menu, edit the rows below: each row's prices live
+    in its bubbles' data-price attributes and visible text. menu.js reads the page
+    itself, so there is no second copy of the menu to keep in sync.
+  -->
+  <div class="timing" aria-hidden="true"></div>
+
+  <header class="band">
+    <div class="band__inner">
+      <div class="band__id">
+        <h1 class="shopname">Office<br>Hours</h1>
+        <p class="band__where">Coffee bar · Main Library, ground floor</p>
+      </div>
+      <div class="band__side">
+        <p class="stamp"><strong>Sample menu</strong> <span class="stamp__detail">Items, prices, location and hours are placeholders</span></p>
+        <div class="statusbox" id="status" aria-live="polite">
+          <span class="statusbox__label">Status</span>
+          <span class="statusbox__value" id="status-value">Hours</span>
+          <span class="statusbox__detail" id="status-detail">See the week at the bottom</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sheet">
+    <main class="form" id="menu">
+      <section class="instructions js-only" aria-label="How to use this menu">
+        <p class="instructions__text">
+          Fill in one bubble per drink. Your picks add up in the score box. Show it at the counter.
+          <span class="pencil-note" aria-hidden="true">no wrong answers</span>
+        </p>
+        <label class="namebox">
+          <span class="namebox__label">Name</span>
+          <input class="namebox__input" id="name" type="text" autocomplete="given-name" maxlength="24" placeholder="your name" spellcheck="false">
+        </label>
+      </section>
+
+      <p class="sample-note">Sizes: Small 12 oz · Medium 16 oz · Large 20 oz, unless a bubble says otherwise.</p>
+
+      <div class="filters js-only" role="group" aria-labelledby="filters-label">
+        <span class="filters__legend" id="filters-label">Show only</span>
+        <div class="filters__set">
+          <button class="chip" type="button" data-filter="df" aria-pressed="false"><span class="chip__oval" aria-hidden="true"></span><span>Dairy-free option (ask)</span></button>
+          <button class="chip" type="button" data-filter="decaf" aria-pressed="false"><span class="chip__oval" aria-hidden="true"></span><span>Can be decaf</span></button>
+          <button class="chip" type="button" data-filter="nocaf" aria-pressed="false"><span class="chip__oval" aria-hidden="true"></span><span>No caffeine</span></button>
+          <button class="chip" type="button" data-filter="under4" aria-pressed="false"><span class="chip__oval" aria-hidden="true"></span><span>Has a size under $4</span></button>
+        </div>
+      </div>
+
+      <!-- ===== A. Espresso ===== -->
+      <section class="part" aria-labelledby="h-espresso">
+        <div class="part__head">
+          <h2 class="part__h" id="h-espresso"><span class="part__letter">A.</span> Espresso</h2>
+          <div class="cols" aria-hidden="true"><span>Small</span><span>Medium</span><span>Large</span></div>
+        </div>
+        <ol class="rows" role="list">
+          <li class="row" data-id="espresso" data-tags="df decaf under4">
+            <span class="row__num" aria-hidden="true">1</span>
+            <div class="row__item"><h3 class="row__name">Espresso</h3><p class="row__note">Double shot, house blend.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Espresso sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Double" data-price="2.75" aria-label="Espresso, double, $2.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">2×</span></span><span class="bubble__price" aria-hidden="true">$2.75</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="cortado" data-tags="df decaf under4">
+            <span class="row__num" aria-hidden="true">2</span>
+            <div class="row__item"><h3 class="row__name">Cortado</h3><p class="row__note">Equal parts espresso and steamed milk.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Cortado sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="4 oz" data-price="3.50" aria-label="Cortado, 4 ounce, $3.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">4 oz</span></span><span class="bubble__price" aria-hidden="true">$3.50</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="americano" data-tags="df decaf under4">
+            <span class="row__num" aria-hidden="true">3</span>
+            <div class="row__item"><h3 class="row__name">Americano</h3><p class="row__note">Espresso over hot water.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Americano sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="3.00" aria-label="Americano, small, $3.00"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$3.00</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="3.50" aria-label="Americano, medium, $3.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$3.50</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="3.95" aria-label="Americano, large, $3.95"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$3.95</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="cappuccino" data-tags="df decaf under4">
+            <span class="row__num" aria-hidden="true">4</span>
+            <div class="row__item"><h3 class="row__name">Cappuccino</h3><p class="row__note">Big foam, small cup energy.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Cappuccino sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="3.95" aria-label="Cappuccino, small, $3.95"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$3.95</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="4.50" aria-label="Cappuccino, medium, $4.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$4.50</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="4.95" aria-label="Cappuccino, large, $4.95"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$4.95</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="latte" data-tags="df decaf">
+            <span class="row__num" aria-hidden="true">5</span>
+            <div class="row__item"><h3 class="row__name">Latte</h3><p class="row__note">Whole milk unless you say otherwise.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Latte sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="4.25" aria-label="Latte, small, $4.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$4.25</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="4.95" aria-label="Latte, medium, $4.95"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$4.95</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="5.45" aria-label="Latte, large, $5.45"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$5.45</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="mocha" data-tags="df decaf">
+            <span class="row__num" aria-hidden="true">6</span>
+            <div class="row__item"><h3 class="row__name">Mocha</h3><p class="row__note">Latte plus dark chocolate sauce.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Mocha sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="4.75" aria-label="Mocha, small, $4.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$4.75</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="5.25" aria-label="Mocha, medium, $5.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$5.25</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="5.75" aria-label="Mocha, large, $5.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$5.75</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="all-nighter" data-tags="df">
+            <span class="row__num" aria-hidden="true">7</span>
+            <div class="row__item"><h3 class="row__name">The All-Nighter</h3><p class="row__note">Latte with a third shot and brown-sugar syrup.</p></div>
+            <div class="row__bubbles" role="group" aria-label="The All-Nighter sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="5.25" aria-label="The All-Nighter, small, $5.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$5.25</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="5.75" aria-label="The All-Nighter, medium, $5.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$5.75</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="6.25" aria-label="The All-Nighter, large, $6.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$6.25</span></button>
+            </div>
+          </li>
+        </ol>
+        <p class="part__empty" hidden>Nothing in this part matches your filters. Clear a filter above to see more.</p>
+      </section>
+
+      <!-- ===== B. Brewed & cold ===== -->
+      <section class="part" aria-labelledby="h-brewed">
+        <div class="part__head">
+          <h2 class="part__h" id="h-brewed"><span class="part__letter">B.</span> Brewed &amp; cold</h2>
+          <div class="cols" aria-hidden="true"><span>Small</span><span>Medium</span><span>Large</span></div>
+        </div>
+        <ol class="rows" role="list">
+          <li class="row" data-id="drip" data-tags="df decaf under4">
+            <span class="row__num" aria-hidden="true">8</span>
+            <div class="row__item"><h3 class="row__name">Drip coffee</h3><p class="row__note">House drip, kept hot all day.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Drip coffee sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="2.25" aria-label="Drip coffee, small, $2.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$2.25</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="2.65" aria-label="Drip coffee, medium, $2.65"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$2.65</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="2.95" aria-label="Drip coffee, large, $2.95"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$2.95</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="pour-over" data-tags="df">
+            <span class="row__num" aria-hidden="true">9</span>
+            <div class="row__item"><h3 class="row__name">Pour-over</h3><p class="row__note">Made to order. Give it four minutes.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Pour-over sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="4.50" aria-label="Pour-over, small, $4.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$4.50</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="cold-brew" data-tags="df under4">
+            <span class="row__num" aria-hidden="true">10</span>
+            <div class="row__item"><h3 class="row__name">Cold brew</h3><p class="row__note">Slow-steeped, served over ice.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Cold brew sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="3.75" aria-label="Cold brew, small, $3.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$3.75</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="4.25" aria-label="Cold brew, medium, $4.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$4.25</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="4.75" aria-label="Cold brew, large, $4.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$4.75</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="iced-latte" data-tags="df decaf">
+            <span class="row__num" aria-hidden="true">11</span>
+            <div class="row__item"><h3 class="row__name">Iced latte</h3><p class="row__note">Espresso and cold milk over ice.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Iced latte sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="4.50" aria-label="Iced latte, small, $4.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$4.50</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="4.95" aria-label="Iced latte, medium, $4.95"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$4.95</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="5.45" aria-label="Iced latte, large, $5.45"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$5.45</span></button>
+            </div>
+          </li>
+        </ol>
+        <p class="part__empty" hidden>Nothing in this part matches your filters. Clear a filter above to see more.</p>
+      </section>
+
+      <!-- ===== C. Not coffee ===== -->
+      <section class="part" aria-labelledby="h-notcoffee">
+        <div class="part__head">
+          <h2 class="part__h" id="h-notcoffee"><span class="part__letter">C.</span> Not coffee</h2>
+          <div class="cols" aria-hidden="true"><span>Small</span><span>Medium</span><span>Large</span></div>
+        </div>
+        <ol class="rows" role="list">
+          <li class="row" data-id="chai" data-tags="df">
+            <span class="row__num" aria-hidden="true">12</span>
+            <div class="row__item"><h3 class="row__name">Chai latte</h3><p class="row__note">Spiced black tea concentrate and steamed milk.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Chai latte sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="4.25" aria-label="Chai latte, small, $4.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$4.25</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="4.75" aria-label="Chai latte, medium, $4.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$4.75</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="5.25" aria-label="Chai latte, large, $5.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$5.25</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="matcha" data-tags="df">
+            <span class="row__num" aria-hidden="true">13</span>
+            <div class="row__item"><h3 class="row__name">Matcha latte</h3><p class="row__note">Whisked matcha and milk, lightly sweet.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Matcha latte sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="4.75" aria-label="Matcha latte, small, $4.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$4.75</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="5.25" aria-label="Matcha latte, medium, $5.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$5.25</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="5.75" aria-label="Matcha latte, large, $5.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$5.75</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="hot-chocolate" data-tags="df nocaf under4">
+            <span class="row__num" aria-hidden="true">14</span>
+            <div class="row__item"><h3 class="row__name">Hot chocolate</h3><p class="row__note">Dark chocolate and steamed milk.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Hot chocolate sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="3.50" aria-label="Hot chocolate, small, $3.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$3.50</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="3.95" aria-label="Hot chocolate, medium, $3.95"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$3.95</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Large" data-price="4.50" aria-label="Hot chocolate, large, $4.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">L</span></span><span class="bubble__price" aria-hidden="true">$4.50</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="tea" data-tags="df under4">
+            <span class="row__num" aria-hidden="true">15</span>
+            <div class="row__item"><h3 class="row__name">Loose-leaf tea</h3><p class="row__note">Ask for the tin list: green, black, herbal.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Loose-leaf tea sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="2.75" aria-label="Loose-leaf tea, small, $2.75"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$2.75</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="3.25" aria-label="Loose-leaf tea, medium, $3.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$3.25</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="steamer" data-tags="df nocaf under4">
+            <span class="row__num" aria-hidden="true">16</span>
+            <div class="row__item"><h3 class="row__name">Steamer</h3><p class="row__note">Steamed milk with a syrup of your choice.</p></div>
+            <div class="row__bubbles" role="group" aria-label="Steamer sizes">
+              <button class="bubble" type="button" tabindex="-1"data-size="Small" data-price="3.00" aria-label="Steamer, small, $3.00"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">S</span></span><span class="bubble__price" aria-hidden="true">$3.00</span></button>
+              <button class="bubble" type="button" tabindex="-1"data-size="Medium" data-price="3.50" aria-label="Steamer, medium, $3.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">M</span></span><span class="bubble__price" aria-hidden="true">$3.50</span></button>
+            </div>
+          </li>
+        </ol>
+        <p class="part__empty" hidden>Nothing in this part matches your filters. Clear a filter above to see more.</p>
+      </section>
+
+      <!-- ===== D. From the case ===== -->
+      <section class="part" aria-labelledby="h-case">
+        <div class="part__head">
+          <h2 class="part__h" id="h-case"><span class="part__letter">D.</span> From the case</h2>
+          <div class="cols cols--1" aria-hidden="true"><span>Each</span></div>
+        </div>
+        <ol class="rows" role="list">
+          <li class="row" data-id="croissant" data-tags="nocaf under4">
+            <span class="row__num" aria-hidden="true">17</span>
+            <div class="row__item"><h3 class="row__name">Butter croissant</h3><p class="row__note">Flaky, buttery, warm if you ask.</p></div>
+            <div class="row__bubbles cols--1" role="group" aria-label="Butter croissant">
+              <button class="bubble" type="button" tabindex="-1"data-size="" data-price="3.25" aria-label="Butter croissant, $3.25"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">1</span></span><span class="bubble__price" aria-hidden="true">$3.25</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="banana-bread" data-tags="nocaf under4">
+            <span class="row__num" aria-hidden="true">18</span>
+            <div class="row__item"><h3 class="row__name">Banana bread</h3><p class="row__note">Thick slice, walnuts on top.</p></div>
+            <div class="row__bubbles cols--1" role="group" aria-label="Banana bread">
+              <button class="bubble" type="button" tabindex="-1"data-size="" data-price="3.00" aria-label="Banana bread, $3.00"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">1</span></span><span class="bubble__price" aria-hidden="true">$3.00</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="oat-cookie" data-tags="df nocaf under4">
+            <span class="row__num" aria-hidden="true">19</span>
+            <div class="row__item"><h3 class="row__name">Oat cookie</h3><p class="row__note">Chewy, the size of your palm.</p></div>
+            <div class="row__bubbles cols--1" role="group" aria-label="Oat cookie">
+              <button class="bubble" type="button" tabindex="-1"data-size="" data-price="2.50" aria-label="Oat cookie, $2.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">1</span></span><span class="bubble__price" aria-hidden="true">$2.50</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="bagel" data-tags="nocaf under4">
+            <span class="row__num" aria-hidden="true">20</span>
+            <div class="row__item"><h3 class="row__name">Bagel &amp; cream cheese</h3><p class="row__note">Plain, everything, or sesame.</p></div>
+            <div class="row__bubbles cols--1" role="group" aria-label="Bagel and cream cheese">
+              <button class="bubble" type="button" tabindex="-1"data-size="" data-price="3.50" aria-label="Bagel and cream cheese, $3.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">1</span></span><span class="bubble__price" aria-hidden="true">$3.50</span></button>
+            </div>
+          </li>
+          <li class="row" data-id="burrito" data-tags="nocaf">
+            <span class="row__num" aria-hidden="true">21</span>
+            <div class="row__item"><h3 class="row__name">Breakfast burrito</h3><p class="row__note">Egg, potato, cheese, salsa verde. Until 11 AM.</p></div>
+            <div class="row__bubbles cols--1" role="group" aria-label="Breakfast burrito">
+              <button class="bubble" type="button" tabindex="-1"data-size="" data-price="6.50" aria-label="Breakfast burrito, $6.50"><span class="bubble__oval" aria-hidden="true"><span class="bubble__mark">1</span></span><span class="bubble__price" aria-hidden="true">$6.50</span></button>
+            </div>
+          </li>
+        </ol>
+        <p class="part__empty" hidden>Nothing in this part matches your filters. Clear a filter above to see more.</p>
+      </section>
+
+      <aside class="addons" aria-labelledby="addons-h">
+        <h2 class="addons__h" id="addons-h">Extra credit</h2>
+        <ul class="addons__list">
+          <li><span>Oat or almond milk</span><span class="addons__dots" aria-hidden="true"></span><span class="addons__price">+$0.70</span></li>
+          <li><span>Extra shot</span><span class="addons__dots" aria-hidden="true"></span><span class="addons__price">+$1.00</span></li>
+          <li><span>Syrup: vanilla, caramel, hazelnut</span><span class="addons__dots" aria-hidden="true"></span><span class="addons__price">+$0.60</span></li>
+          <li><span>Cold foam</span><span class="addons__dots" aria-hidden="true"></span><span class="addons__price">+$0.90</span></li>
+        </ul>
+        <p class="addons__sizes">Ask for add-ons at the counter. They aren't counted in the score box.</p>
+      </aside>
+
+      <!-- Hours: data-open / data-close are 24-hour decimal hours, used for the open-now status. -->
+      <section class="hours" aria-labelledby="hours-h">
+        <h2 class="part__h" id="hours-h"><span class="part__letter">E.</span> Hours</h2>
+        <ul class="hours__grid" role="list">
+          <li class="day" data-day="0" data-open="10" data-close="23"><span class="day__name">Sun</span><span class="day__oval" aria-hidden="true"></span><span class="day__time">10 AM<br>11 PM</span></li>
+          <li class="day" data-day="1" data-open="7" data-close="23"><span class="day__name">Mon</span><span class="day__oval" aria-hidden="true"></span><span class="day__time">7 AM<br>11 PM</span></li>
+          <li class="day" data-day="2" data-open="7" data-close="23"><span class="day__name">Tue</span><span class="day__oval" aria-hidden="true"></span><span class="day__time">7 AM<br>11 PM</span></li>
+          <li class="day" data-day="3" data-open="7" data-close="23"><span class="day__name">Wed</span><span class="day__oval" aria-hidden="true"></span><span class="day__time">7 AM<br>11 PM</span></li>
+          <li class="day" data-day="4" data-open="7" data-close="23"><span class="day__name">Thu</span><span class="day__oval" aria-hidden="true"></span><span class="day__time">7 AM<br>11 PM</span></li>
+          <li class="day" data-day="5" data-open="7" data-close="18"><span class="day__name">Fri</span><span class="day__oval" aria-hidden="true"></span><span class="day__time">7 AM<br>6 PM</span></li>
+          <li class="day" data-day="6" data-open="9" data-close="17"><span class="day__name">Sat</span><span class="day__oval" aria-hidden="true"></span><span class="day__time">9 AM<br>5 PM</span></li>
+        </ul>
+      </section>
+
+      <footer class="endmark">
+        <p class="endmark__big">End of menu.</p>
+        <p class="endmark__small">Put your pencil down and come get your coffee.</p>
+        <p class="endmark__fine">Office Hours is a sample café. Every name, item, price, location and time on this page is a placeholder.</p>
+      </footer>
+    </main>
+
+    <aside class="score js-only" id="score" aria-labelledby="score-h">
+      <button class="score__bar" id="score-toggle" type="button" aria-expanded="false" aria-controls="score-body">
+        <span class="score__bar-label" id="score-h">Score</span>
+        <span class="score__bar-count" id="score-count-mini">0 items</span>
+        <span class="score__bar-total" id="score-total-mini">$0.00</span>
+        <svg class="score__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="score__body" id="score-body" tabindex="-1">
+        <p class="score__who" id="score-who">Your order</p>
+        <div class="score__totals">
+          <span class="score__count" id="score-count">0</span>
+          <span class="score__count-label">items</span>
+          <span class="score__total" id="score-total">$0.00</span>
+        </div>
+        <ol class="score__list" id="score-list"></ol>
+        <p class="score__empty" id="score-empty">Nothing filled in yet. Tap a bubble on any drink to add it here.</p>
+        <button class="score__erase" id="erase" type="button" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 3.5l5 5-7.5 7.5H5l-2-2a1.4 1.4 0 010-2l8.5-8.5zM8 7l5 5M9 16h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Erase sheet
+        </button>
+        <p class="score__note">Add-ons aren't included. Show this at the counter; nothing is sent anywhere.</p>
+      </div>
+    </aside>
+  </div>
+
+  <p class="visually-hidden" id="announce" aria-live="polite" aria-atomic="true"></p>
+
+  <script src="menu.js"></script>
+</body>
+</html>

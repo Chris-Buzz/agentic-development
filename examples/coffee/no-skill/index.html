@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quad Grounds Coffee · Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f7f1e8;
+      --paper: #fffaf3;
+      --espresso: #2b1d14;
+      --roast: #5a3a26;
+      --caramel: #c9853f;
+      --sage: #6f8f72;
+      --muted: #8a7766;
+      --line: #e6d9c7;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.5;
+    }
+
+    /* ---------- Hero ---------- */
+    header.hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(201,133,63,.35), transparent 45%),
+        linear-gradient(160deg, var(--espresso), var(--roast));
+      color: var(--paper);
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,250,243,.4);
+      border-radius: 999px;
+      padding: .3rem .9rem;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: "Fraunces", serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 7vw, 4.25rem);
+      line-height: 1.05;
+    }
+    .hero p.tagline {
+      margin-top: .75rem;
+      font-size: 1.1rem;
+      opacity: .85;
+    }
+    .info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .75rem 2rem;
+      margin-top: 2rem;
+      font-size: .9rem;
+      opacity: .9;
+    }
+    .info span strong { color: var(--caramel); font-weight: 600; }
+
+    /* ---------- Sticky nav ---------- */
+    nav.categories {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247,241,232,.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav.categories ul {
+      list-style: none;
+      display: flex;
+      gap: .5rem;
+      overflow-x: auto;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: .85rem 1.5rem;
+      scrollbar-width: none;
+    }
+    nav.categories a {
+      display: block;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--roast);
+      font-weight: 500;
+      font-size: .9rem;
+      padding: .45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      transition: background .2s, color .2s;
+    }
+    nav.categories a:hover,
+    nav.categories a:focus-visible {
+      background: var(--espresso);
+      color: var(--paper);
+      outline: none;
+    }
+
+    /* ---------- Layout ---------- */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .deal {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--sage);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.1rem 1.4rem;
+      margin-bottom: 2.5rem;
+    }
+    .deal .icon { font-size: 1.8rem; }
+    .deal strong { display: block; font-size: 1.05rem; }
+    .deal small { opacity: .9; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: 2rem;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+    .filters button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--roast);
+      border-radius: 999px;
+      padding: .35rem .85rem;
+    }
+    .filters button[aria-pressed="true"] {
+      background: var(--caramel);
+      border-color: var(--caramel);
+      color: #fff;
+    }
+
+    section.menu-section { margin-bottom: 3rem; }
+    section.menu-section h2 {
+      font-family: "Fraunces", serif;
+      font-size: 1.9rem;
+      display: flex;
+      align-items: baseline;
+      gap: .75rem;
+    }
+    section.menu-section h2::after {
+      content: "";
+      flex: 1;
+      border-bottom: 2px dotted var(--line);
+      transform: translateY(-.35rem);
+    }
+    section.menu-section > p.note {
+      color: var(--muted);
+      font-size: .9rem;
+      margin: .25rem 0 1.25rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(43,29,20,.08);
+    }
+    .item[hidden] { display: none; }
+    .item .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .item h3 { font-size: 1.05rem; font-weight: 600; }
+    .item .price {
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      color: var(--caramel);
+      white-space: nowrap;
+    }
+    .item p { font-size: .9rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; padding-top: .4rem; }
+    .tag {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      padding: .15rem .5rem;
+      border-radius: 6px;
+      background: var(--cream);
+      color: var(--roast);
+    }
+    .tag.vg { background: #e3ede3; color: #3f6243; }
+    .tag.gf { background: #f3e6d3; color: #8a5a22; }
+    .tag.hot { background: #f6dfd6; color: #9a3d1d; }
+    .tag.new { background: var(--espresso); color: var(--paper); }
+
+    /* Size/price table for espresso */
+    .sizes {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .addons {
+      background: var(--paper);
+      border: 1px dashed var(--caramel);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: .5rem 2rem;
+      font-size: .925rem;
+    }
+    .addons div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); padding: .3rem 0; }
+    .addons span:last-child { color: var(--caramel); font-weight: 600; }
+
+    .empty {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem;
+    }
+
+    footer {
+      background: var(--espresso);
+      color: rgba(255,250,243,.75);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: .85rem;
+    }
+    footer a { color: var(--caramel); }
+
+    @media (max-width: 600px) {
+      .deal { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <span class="badge">Student Union · Ground Floor</span>
+    <h1>Quad Grounds<br />Coffee</h1>
+    <p class="tagline">Fuel for lectures, labs &amp; late-night cramming.</p>
+    <div class="info">
+      <span><strong>Mon–Thu</strong> 7am – 11pm</span>
+      <span><strong>Fri</strong> 7am – 6pm</span>
+      <span><strong>Sat–Sun</strong> 9am – 5pm</span>
+      <span><strong>Meal swipes</strong> &amp; Dining Dollars accepted</span>
+    </div>
+  </header>
+
+  <nav class="categories" aria-label="Menu categories">
+    <ul>
+      <li><a href="#espresso">Espresso Bar</a></li>
+      <li><a href="#brewed">Brewed &amp; Cold</a></li>
+      <li><a href="#tea">Tea &amp; More</a></li>
+      <li><a href="#breakfast">Breakfast</a></li>
+      <li><a href="#lunch">Lunch</a></li>
+      <li><a href="#bakery">Bakery</a></li>
+      <li><a href="#extras">Add-ons</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="deal">
+      <span class="icon" aria-hidden="true">📚</span>
+      <div>
+        <strong>Finals Week Special: any 16 oz drink + pastry for $6.50</strong>
+        <small>Dec 7–18 · Show your student ID · Free refills on drip coffee after 8pm</small>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Dietary filters">
+      <span>Show:</span>
+      <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+      <button type="button" data-filter="vg" aria-pressed="false">Vegan</button>
+      <button type="button" data-filter="gf" aria-pressed="false">Gluten-free</button>
+      <button type="button" data-filter="new" aria-pressed="false">New</button>
+    </div>
+
+    <!-- Espresso -->
+    <section class="menu-section" id="espresso">
+      <h2>Espresso Bar</h2>
+      <p class="note">Locally roasted, fair-trade beans. Prices shown for 12 oz · 16 oz is +$0.60.</p>
+      <div class="grid">
+        <article class="item" data-tags="vg gf">
+          <div class="top"><h3>Espresso</h3><span class="price">$2.50</span></div>
+          <p>Double shot of our house Campus Blend.</p>
+          <div class="tags"><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="gf">
+          <div class="top"><h3>Latte</h3><span class="price">$4.25</span></div>
+          <p>Espresso with steamed milk and a thin layer of foam. Hot or iced.</p>
+          <div class="tags"><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="gf">
+          <div class="top"><h3>Cappuccino</h3><span class="price">$4.00</span></div>
+          <p>Equal parts espresso, steamed milk and airy foam.</p>
+          <div class="tags"><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="vg gf">
+          <div class="top"><h3>Americano</h3><span class="price">$3.25</span></div>
+          <p>Espresso lengthened with hot water. Smooth and bold.</p>
+          <div class="tags"><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="gf">
+          <div class="top"><h3>Mocha</h3><span class="price">$4.75</span></div>
+          <p>Dark chocolate, espresso and steamed milk, topped with whipped cream.</p>
+          <div class="tags"><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="gf new">
+          <div class="top"><h3>Honey Lavender Latte</h3><span class="price">$5.00</span></div>
+          <p>Local wildflower honey and house lavender syrup. Calm in a cup.</p>
+          <div class="tags"><span class="tag new">New</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="vg gf">
+          <div class="top"><h3>Oat Brown-Sugar Shaken Espresso</h3><span class="price">$5.25</span></div>
+          <p>Triple shot shaken with brown-sugar syrup and cinnamon, topped with oat milk.</p>
+          <div class="tags"><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="gf">
+          <div class="top"><h3>The All-Nighter</h3><span class="price">$5.50</span></div>
+          <p>Four shots, vanilla, steamed milk. Not responsible for your 8am.</p>
+          <div class="tags"><span class="tag hot">Extra caffeine</span><span class="tag gf">GF</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Brewed -->
+    <section class="menu-section" id="brewed">
+      <h2>Brewed &amp; Cold</h2>
+      <p class="note">Bring your own mug and save $0.25.</p>
+      <div class="grid">
+        <article class="item" data-tags="vg gf">
+          <div class="top"><h3>Drip Coffee</h3><span class="price">$2.00</span></div>
+          <p>Rotating light, medium and dark roasts. Ask what's brewing.</p>
+          <div class="tags"><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="vg gf">
+          <div class="top"><h3>Cold Brew</h3><span class="price">$3.75</span></div>
+          <p>Steeped 18 hours for a smooth, chocolatey finish.</p>
+          <div class="tags"><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="gf">
+          <div class="top"><h3>Sweet Cream Cold Brew</h3><span class="price">$4.50</span></div>
+          <p>Cold brew finished with house vanilla sweet cream.</p>
+          <div class="tags"><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="vg gf">
+          <div class="top"><h3>Pour-Over</h3><span class="price">$4.00</span></div>
+          <p>Single-origin, brewed to order. Takes about 4 minutes, worth it.</p>
+          <div class="tags"><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tea -->
+    <section class="menu-section" id="tea">
+      <h2>Tea &amp; More</h2>
+      <p class="note">Caffeine-free options for when you actually want to sleep.</p>
+      <div class="grid">
+        <article class="item" data-tags="gf">
+          <div class="top"><h3>Chai Latte</h3><span class="price">$4.25</span></div>
+          <p>Spiced black tea concentrate with steamed milk.</p>
+          <div class="tags"><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="vg gf">
+          <div class="top"><h3>Matcha Latte</h3><span class="price">$4.75</span></div>
+          <p>Ceremonial-grade matcha whisked with oat milk.</p>
+          <div class="tags"><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="vg gf">
+          <div class="top"><h3>Loose-Leaf Tea</h3><span class="price">$2.75</span></div>
+          <p>Earl grey, jasmine green, peppermint or chamomile.</p>
+          <div class="tags"><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="gf">
+          <div class="top"><h3>Hot Chocolate</h3><span class="price">$3.50</span></div>
+          <p>Rich dark chocolate and steamed milk. Marshmallows on request.</p>
+          <div class="tags"><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="vg gf new">
+          <div class="top"><h3>Berry Hibiscus Refresher</h3><span class="price">$3.75</span></div>
+          <p>Iced hibiscus tea with mixed berry and a squeeze of lime.</p>
+          <div class="tags"><span class="tag new">New</span><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Breakfast -->
+    <section class="menu-section" id="breakfast">
+      <h2>Breakfast</h2>
+      <p class="note">Served until 11am.</p>
+      <div class="grid">
+        <article class="item" data-tags="">
+          <div class="top"><h3>Egg &amp; Cheddar Bagel</h3><span class="price">$5.50</span></div>
+          <p>Fried egg, sharp cheddar and chive spread on an everything bagel. Add bacon +$1.50.</p>
+          <div class="tags"></div>
+        </article>
+        <article class="item" data-tags="vg">
+          <div class="top"><h3>Avocado Toast</h3><span class="price">$6.25</span></div>
+          <p>Smashed avocado, chili flakes, lemon and pickled onion on sourdough.</p>
+          <div class="tags"><span class="tag vg">Vegan</span></div>
+        </article>
+        <article class="item" data-tags="vg gf">
+          <div class="top"><h3>Overnight Oats</h3><span class="price">$4.50</span></div>
+          <p>Oats, chia, almond milk, maple and seasonal fruit. Grab &amp; go.</p>
+          <div class="tags"><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="gf">
+          <div class="top"><h3>Greek Yogurt Parfait</h3><span class="price">$4.75</span></div>
+          <p>Honey yogurt layered with granola and berries.</p>
+          <div class="tags"><span class="tag gf">GF</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Lunch -->
+    <section class="menu-section" id="lunch">
+      <h2>Lunch</h2>
+      <p class="note">Served 11am until close. Gluten-free bread available +$1.00.</p>
+      <div class="grid">
+        <article class="item" data-tags="">
+          <div class="top"><h3>Turkey Pesto Panini</h3><span class="price">$8.50</span></div>
+          <p>Roast turkey, provolone, basil pesto and tomato, pressed on ciabatta.</p>
+          <div class="tags"></div>
+        </article>
+        <article class="item" data-tags="">
+          <div class="top"><h3>Caprese Panini</h3><span class="price">$7.75</span></div>
+          <p>Fresh mozzarella, tomato, basil and balsamic glaze.</p>
+          <div class="tags"></div>
+        </article>
+        <article class="item" data-tags="vg gf new">
+          <div class="top"><h3>Harvest Grain Bowl</h3><span class="price">$9.25</span></div>
+          <p>Quinoa, roasted sweet potato, kale, chickpeas and tahini dressing.</p>
+          <div class="tags"><span class="tag new">New</span><span class="tag vg">Vegan</span><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="vg">
+          <div class="top"><h3>Soup of the Day</h3><span class="price">$5.00</span></div>
+          <p>Ask at the counter. Comes with a slice of sourdough.</p>
+          <div class="tags"><span class="tag vg">Usually vegan</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bakery -->
+    <section class="menu-section" id="bakery">
+      <h2>Bakery</h2>
+      <p class="note">Baked fresh each morning. Day-olds are half price after 4pm.</p>
+      <div class="grid">
+        <article class="item" data-tags="">
+          <div class="top"><h3>Butter Croissant</h3><span class="price">$3.25</span></div>
+          <p>Flaky, golden and very buttery.</p>
+          <div class="tags"></div>
+        </article>
+        <article class="item" data-tags="">
+          <div class="top"><h3>Chocolate Chip Cookie</h3><span class="price">$2.50</span></div>
+          <p>Brown butter dough, sea salt on top. Warm if you ask nicely.</p>
+          <div class="tags"></div>
+        </article>
+        <article class="item" data-tags="vg">
+          <div class="top"><h3>Blueberry Muffin</h3><span class="price">$3.00</span></div>
+          <p>Bursting with berries, crumble on top.</p>
+          <div class="tags"><span class="tag vg">Vegan</span></div>
+        </article>
+        <article class="item" data-tags="gf">
+          <div class="top"><h3>Flourless Brownie</h3><span class="price">$3.25</span></div>
+          <p>Dense, fudgy and naturally gluten-free.</p>
+          <div class="tags"><span class="tag gf">GF</span></div>
+        </article>
+        <article class="item" data-tags="">
+          <div class="top"><h3>Cinnamon Roll</h3><span class="price">$3.75</span></div>
+          <p>Soft, swirled and covered in cream cheese icing.</p>
+          <div class="tags"></div>
+        </article>
+      </div>
+    </section>
+
+    <p class="empty" id="empty">No items match this filter.</p>
+
+    <!-- Add-ons -->
+    <section class="menu-section" id="extras">
+      <h2>Add-ons &amp; Swaps</h2>
+      <p class="note">Make it yours.</p>
+      <div class="addons">
+        <div><span>Extra espresso shot</span><span>$0.90</span></div>
+        <div><span>Oat, almond or soy milk</span><span>$0.70</span></div>
+        <div><span>Flavor syrup (vanilla, caramel, hazelnut, lavender)</span><span>$0.60</span></div>
+        <div><span>Sugar-free vanilla</span><span>$0.60</span></div>
+        <div><span>Whipped cream</span><span>$0.50</span></div>
+        <div><span>Cold foam</span><span>$0.90</span></div>
+        <div><span>Bacon on any sandwich</span><span>$1.50</span></div>
+        <div><span>Gluten-free bread</span><span>$1.00</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Quad Grounds Coffee · Student Union, Ground Floor</p>
+    <p>Allergy questions? Ask a barista. Our kitchen handles nuts, dairy, gluten and soy.</p>
+    <p>Order ahead through the campus dining app. Prices include tax.</p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filters button");
+    const items = document.querySelectorAll(".item");
+    const sections = document.querySelectorAll(".menu-section:not(#extras)");
+    const empty = document.getElementById("empty");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+
+        items.forEach((item) => {
+          const tags = item.dataset.tags.split(" ");
+          item.hidden = filter !== "all" && !tags.includes(filter);
+        });
+
+        // Hide sections that end up empty
+        let anyVisible = false;
+        sections.forEach((section) => {
+          const visible = section.querySelectorAll(".item:not([hidden])").length > 0;
+          section.hidden = !visible;
+          if (visible) anyVisible = true;
+        });
+        empty.style.display = anyVisible ? "none" : "block";
+      });
+    });
+  </script>
+</body>
+</html>

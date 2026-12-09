@@ -274,3 +274,7 @@ footer .inner { max-width: 1120px; margin: 0 auto; }
   .toc a { font-size: 14.5px; padding: 5px 0; }
   body { font-size: 17.5px; }
 }
+
+/* White text on an act color uses the darker ink shade, so small labels (Act 2, Pass, Copy) reach 4.5:1 contrast */
+.opener, .prompt .copy, .evals span { background: var(--act-ink); }
+.copy.done { background: var(--c2-ink) !important; }

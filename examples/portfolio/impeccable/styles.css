@@ -401,7 +401,7 @@ a:hover { text-decoration-thickness: .14em; }
 
 @media (max-width: 900px) {
   .project {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "sign" "route" "figure" "meta";
   }
   .figure { margin-top: 2.25rem; }

@@ -101,7 +101,8 @@ const page = `<!DOCTYPE html>
   .run .note { margin: 8px 0 0; color: var(--soft); font-size: 14px; }
   .how { color: var(--soft); max-width: 70ch; }
   .cmd-h { font-size: 24px; margin: 32px 0 4px; }
-  .cmd { background: #1E1C1A; color: #F2EEE6; border-radius: 14px; padding: 18px 20px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5; }
+  .cmd { background: #1E1C1A; color: #F2EEE6; border-radius: 14px; padding: 18px 20px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cmd code { background: none; color: inherit; padding: 0; font-size: inherit; border-radius: 0; }
 </style>
 </head>
 <body>

@@ -104,6 +104,13 @@
     <div class="card on"><span class="k">Agent</span><p>It opens the file, makes the fix, runs the tests and shows you they pass.</p></div>
   </div>
 
+  <div class="topic" id="harness">
+    <h3>What is a harness?</h3>
+    <p>On its own, the model only reads text and writes text. The program around it is called the <strong>harness</strong>. The harness runs the loop above. It gives the model its tools, such as reading and editing files, running commands and searching. It manages the context, asks your permission before risky actions, and loads your rules, skills and extensions.</p>
+    <p>Claude Code, OpenAI Codex, Gemini CLI, Google Antigravity, Cursor (now called Grok Build) and GitHub Copilot's agent mode are all harnesses. The same model can run inside different ones, and the harness changes how well it works for you.</p>
+    <p>I use Claude Code for the examples because that's what I used in the workshop. Every habit on this page lives in the harness, so it works in the others too. Only the file names change, and the tables below show them.</p>
+  </div>
+
   <p>These tools are easy to start with and easy to misuse. The difference is a handful of habits, grouped here the way the workshop was, in three acts.</p>
 
   <div class="cards three">
@@ -178,18 +185,32 @@ Done when: npm test passes, with a new test for shuffle.</pre>
         <thead><tr><th>Tool</th><th>Reads</th></tr></thead>
         <tbody>
           <tr><td>Claude Code</td><td><code>CLAUDE.md</code></td></tr>
-          <tr><td>Codex and many others</td><td><code>AGENTS.md</code></td></tr>
-          <tr><td>GitHub Copilot</td><td><code>.github/copilot-instructions.md</code></td></tr>
+          <tr><td>OpenAI Codex</td><td><code>AGENTS.md</code></td></tr>
+          <tr><td>Cursor</td><td><code>AGENTS.md</code>, or files in <code>.cursor/rules/</code></td></tr>
+          <tr><td>GitHub Copilot</td><td><code>.github/copilot-instructions.md</code>, or <code>AGENTS.md</code></td></tr>
+          <tr><td>Gemini CLI</td><td><code>GEMINI.md</code>. A setting in <code>settings.json</code> lets it read <code>AGENTS.md</code> too.</td></tr>
+          <tr><td>Google Antigravity</td><td><code>AGENTS.md</code> or <code>GEMINI.md</code>, or files in <code>.agents/rules/</code></td></tr>
         </tbody>
       </table>
     </div>
-    <p>It loads at the start of every session, and because it lives in git, your whole team gets the same agent. Keep it short and specific. If a line wouldn't change what the agent does, cut it.</p>
+    <p>Many more tools read <code>AGENTS.md</code>, and the <a href="https://agents.md/">AGENTS.md site</a> keeps a list. It loads at the start of every session, and because it lives in git, your whole team gets the same agent. Keep it short and specific. If a line wouldn't change what the agent does, cut it.</p>
   </div>
 
   <div class="topic">
     <h3><span class="n">1.4</span>Rules for some files, and rules that are locks</h3>
     <span class="tag">Most tutorials skip this</span>
-    <p><strong>A rule doesn't have to load everywhere.</strong> Some tools let a rule load only for certain folders. In Claude Code, a file in <code>.claude/rules/</code> with a <code>paths</code> line loads only when the agent works on matching files. Your testing rules show up in <code>tests/</code> and stay out of the way the rest of the time.</p>
+    <p><strong>A rule doesn't have to load everywhere.</strong> Some tools let a rule load only for certain folders. In Claude Code, a file in <code>.claude/rules/</code> with a <code>paths</code> line loads only when the agent works on matching files. Your testing rules show up in <code>tests/</code> and stay out of the way the rest of the time. Other tools have their own way to do it.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>Rules for some files</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Code</td><td><code>.claude/rules/</code>, with a <code>paths</code> line</td></tr>
+          <tr><td>Cursor</td><td><code>.cursor/rules/</code>, a <code>.mdc</code> file with a <code>globs</code> line</td></tr>
+          <tr><td>GitHub Copilot</td><td><code>.github/instructions/</code>, a <code>.instructions.md</code> file with an <code>applyTo</code> line</td></tr>
+          <tr><td>OpenAI Codex</td><td>A second <code>AGENTS.md</code> inside the folder. The one closest to your work wins.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="codebox">
       <div class="bar"><span class="file">.claude/rules/tests.md</span><button class="copy" type="button">Copy</button></div>
 <pre>---
@@ -204,6 +225,7 @@ paths:
       <div class="card"><span class="k" style="color:var(--faint)">A request</span><p class="mono">Please never read the .env file.</p></div>
       <div class="card on"><span class="k">A lock</span><p class="mono">"permissions": { "deny": [ "Read(./.env)" ] }</p></div>
     </div>
+    <p>That example is Claude Code. Codex locks at a different level. Its sandbox and approval settings in <code>~/.codex/config.toml</code> (<code>sandbox_mode</code> and <code>approval_policy</code>) limit where it can write and when it has to ask you first. Every harness has its own permission settings, so find yours and test them.</p>
     <p>A hook goes one step further. It's a small script of your own that runs before each action the agent takes, and it can block that action. A model can ignore a sentence. It can't ignore a lock. I tested my own deny rules with a fake secrets file, and the tool refused to open it.</p>
   </div>
 
@@ -323,12 +345,26 @@ description: Turn lecture notes into quiz cards with
 4. Check: every quoted line is really in the notes.
    Fix or drop any card that fails.</pre>
     </div>
-    <p>The agent doesn't carry every skill around all the time. It sees only the descriptions and loads the full steps when one matches, which keeps the context clean. Agent Skills is an open format, and it has <a href="https://claude.com/changelog/agent-skills-agentic-ai-foundation">joined MCP at the Linux Foundation's Agentic AI Foundation</a>, so a skill isn't tied to one company's tool.</p>
+    <p>The agent doesn't carry every skill around all the time. It sees only the descriptions and loads the full steps when one matches, which keeps the context clean. Agent Skills is an open format, and it has <a href="https://claude.com/changelog/agent-skills-agentic-ai-foundation">joined MCP at the Linux Foundation's Agentic AI Foundation</a>, so a skill isn't tied to one company's tool. Only the folder it lives in changes.</p>
+    <div class="table-wrap" id="skill-folders">
+      <table>
+        <thead><tr><th>Tool</th><th>Project skills folder</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Code</td><td><code>.claude/skills/</code></td></tr>
+          <tr><td>OpenAI Codex</td><td><code>.agents/skills/</code></td></tr>
+          <tr><td>Cursor</td><td><code>.agents/skills/</code> or <code>.cursor/skills/</code></td></tr>
+          <tr><td>GitHub Copilot</td><td><code>.github/skills/</code>, <code>.claude/skills/</code> or <code>.agents/skills/</code></td></tr>
+          <tr><td>Gemini CLI</td><td><code>.gemini/skills/</code> or <code>.agents/skills/</code></td></tr>
+          <tr><td>Google Antigravity</td><td><code>.agents/skills/</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In each one, a skill is a folder with a <code>SKILL.md</code> inside. Put it in <code>.agents/skills/</code> and most of these tools find it.</p>
   </div>
 
   <div class="topic">
     <h3><span class="n">2.3</span>Plugins: look before you write</h3>
-    <p>Plugins and marketplaces already package skills people have refined for code review, testing, documents and design. Start there, and write your own for the processes only you have.</p>
+    <p>Plugins and marketplaces already package skills people have refined for code review, testing, documents and design. Start there, and write your own for the processes only you have. The word "plugin" is Claude Code's. Gemini CLI calls its bundles extensions, and Antigravity has a <code>plugins/</code> folder. The skills inside are the part that moves between tools.</p>
   </div>
 
   <div class="work">
@@ -502,6 +538,7 @@ description: Turn lecture notes into quiz cards with
       <figcaption>Each subagent starts with a clean context of its own.</figcaption>
     </figure>
     <p>You can match the model to each part, a small one for search and the strongest for review. The catch is cost. Several agents use several times the tokens, so save this for work that really splits into independent parts. Anthropic's <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> names this pattern orchestrator-workers, next to simpler ones like chaining and routing. Start simple.</p>
+    <p>Many harnesses have subagents. Claude Code reads them from <code>.claude/agents/</code>, Cursor from <code>.cursor/agents/</code> (it reads <code>.claude/agents/</code> too), Gemini CLI from <code>.gemini/agents/</code> and Codex from <code>.codex/agents/</code>.</p>
   </div>
 
   <div class="topic">
@@ -602,7 +639,7 @@ Diff: ______</pre>
 
   <div class="topic act1">
     <h3><span class="n">1</span>A rules file</h3>
-    <p>Save it at the top of your project as <code>AGENTS.md</code>, or <code>CLAUDE.md</code> for Claude Code. If a line wouldn't change what the agent does, cut it.</p>
+    <p>Save it at the top of your project as <code>AGENTS.md</code>, or <code>CLAUDE.md</code> for Claude Code. <a href="#context">Act 1</a> lists the file other tools read. If a line wouldn't change what the agent does, cut it.</p>
     <div class="codebox">
       <div class="bar"><span class="file">AGENTS.md</span><button class="copy" type="button">Copy</button></div>
 <pre># my-project
@@ -625,7 +662,7 @@ What it is, in one line.
 
   <div class="topic act1">
     <h3><span class="n">2</span>A lock for your secrets</h3>
-    <p>In Claude Code this goes in <code>.claude/settings.json</code>. The tool refuses these reads before the model's request runs. Test it by asking the agent to open a fake <code>.env</code>.</p>
+    <p>In Claude Code this goes in <code>.claude/settings.json</code>. The tool refuses these reads before the model's request runs. Test it by asking the agent to open a fake <code>.env</code>. In another harness, find its permission settings and run the same test. Codex, for example, uses <code>sandbox_mode</code> and <code>approval_policy</code> in <code>~/.codex/config.toml</code>.</p>
     <div class="codebox">
       <div class="bar"><span class="file">.claude/settings.json</span><button class="copy" type="button">Copy</button></div>
 <pre>{
@@ -657,7 +694,7 @@ What it is, in one line.
 
   <div class="topic act2">
     <h3><span class="n">4</span>The same process as a skill</h3>
-    <p>For Claude Code, save it as <code>.claude/skills/quiz-cards/SKILL.md</code>. The description says when to use it, so write it the way you'd ask.</p>
+    <p>For Claude Code, save it as <code>.claude/skills/quiz-cards/SKILL.md</code>. For other tools, use the folder from <a href="#skill-folders">the skills table</a>, such as <code>.agents/skills/quiz-cards/SKILL.md</code>. The description says when to use it, so write it the way you'd ask.</p>
     <div class="codebox">
       <div class="bar"><span class="file">.claude/skills/quiz-cards/SKILL.md</span><button class="copy" type="button">Copy</button></div>
 <pre>---
@@ -700,7 +737,7 @@ description: Turn lecture notes into quiz cards with
 <!-- ================= Everyday kit ================= -->
 <section class="block kit" id="kit">
   <h2 class="sec">My everyday kit</h2>
-  <p>These are the skills and subagents I use most, picked because they work on any project. You can use them on your own coursework, research code or side projects. A skill is a saved process that Claude loads when the task matches. A subagent is a helper with its own instructions and a limited set of tools.</p>
+  <p>These are the skills and subagents I use most, picked because they work on any project. You can use them on your own coursework, research code or side projects. A skill is a saved process that Claude loads when the task matches. A subagent is a helper with its own instructions and a limited set of tools. I use Claude Code, so the install paths below are Claude Code's. In another tool, use its folder from <a href="#skill-folders">the skills table in Act 2</a>.</p>
 
   <h3 class="group">Skills</h3>
   <div class="people">
@@ -748,7 +785,7 @@ description: Turn lecture notes into quiz cards with
       </div>
     </div>
     <h3 class="group">Built into Claude Code</h3>
-    <p>These need no install. Type them in Claude Code.</p>
+    <p>These need no install. Type them in Claude Code. Other tools have their own built-in commands, so check what yours offers.</p>
     <div class="people">
       <div class="person"><h3><code>/code-review</code></h3><p>Reviews your current changes for bugs. Run it before you submit or merge.</p></div>
       <div class="person"><h3><code>/security-review</code></h3><p>Checks your pending changes for security problems. Run it before you push code that handles logins or user data.</p></div>
@@ -758,6 +795,7 @@ description: Turn lecture notes into quiz cards with
 
   <h3 class="group">Subagents</h3>
   <p>Each one is a plain file you can open and change. To install one, save it to <code>~/.claude/agents/</code> to use it in every project, or to <code>.claude/agents/</code> inside one project. See the <a href="kit/README.md">kit folder</a>.</p>
+  <p>These files are written for Claude Code. Cursor also reads <code>.claude/agents/</code>, so they can load there. Gemini CLI uses markdown files in <code>.gemini/agents/</code>, so they may need small edits. Codex uses TOML files in <code>.codex/agents/</code>, so they need rewriting.</p>
   <div class="people">
       <div class="person">
         <h3><code>reviewer</code></h3>
